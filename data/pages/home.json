@@ -1,0 +1,38 @@
+{
+  "meta_title": "CelestialEve - Where Every Stay Feels Like Home",
+  "meta_description": "Come for the Escape, Stay for the Feeling at CelestialEve.",
+  "hero": {
+    "eyebrow_text": "Where Every Stay Feels Like Home",
+    "headline": "Welcome to CelestialEve",
+    "headline_emphasis": "Form",
+    "subheadline": "Come for the Escape, Stay for the Feeling"
+  },
+  "about_section": {
+    "show_section": true,
+    "heading": {
+      "eyebrow": "Where Every Stay Feels Like Home",
+      "title": "A place to unwind, celebrate and reconnect."
+    },
+    "body_paragraphs": [
+      "CelestialEve is a peaceful destination created for unforgettable stays, meaningful celebrations and moments shared with the people who matter most. Surrounded by nature and designed for comfort, it's a place where you can truly slow down and feel at home.",
+      "Whether you're planning a family getaway, a special celebration, a weekend escape, or a corporate gathering, our thoughtfully designed spaces, cozy accommodations and welcoming atmosphere provide the perfect setting for every occasion."
+    ]
+  },
+  "services_section": {
+    "show_section": true,
+    "heading": {
+      "title": "Experiences We Offer"
+    },
+    "intro_text": "From peaceful weekend escapes and family vacations to weddings, celebrations and corporate events, CelestialEve offers versatile spaces designed to bring people together. Enjoy comfortable stays, beautiful surroundings and warm hospitality that make every visit memorable.",
+    "layout_variant": "grid-3"
+  },
+  "discover_section": {
+    "show_section": true,
+    "heading": {
+      "eyebrow": "Discover CelestialEve",
+      "title": "Everything you need for a perfect stay",
+      "subtitle": "From comfortable stays and delicious dinings to unforgettable celebration and fun Experiences, CelestialEve has everything to make your time truly special."
+    },
+    "layout_variant": "grid-2"
+  }
+}

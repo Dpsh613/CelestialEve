@@ -1,0 +1,229 @@
+{
+  "feature_groups": [
+    {
+      "slug": "why-choose",
+      "heading": "Why choose CelestialEve",
+      "intro": "More Than a Stay, It's an Experience",
+      "display_layout": "icon-grid",
+      "items": [
+        {
+          "slug": "home",
+          "icon_ref": "home",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784094701/home_nqom6i.jpg",
+          "label": "A Home Away from Home",
+          "body": "Enjoy thoughtfully designed accommodations that combine modern comfort with a warm, welcoming atmosphere, making every stay relaxing and memorable."
+        },
+        {
+          "slug": "nature",
+          "icon_ref": "nature",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784095094/nature_avhjhe.jpg",
+          "label": "Natural Surroundings",
+          "body": "Escape the noise of everyday life and unwind in beautiful green surroundings where fresh air, open spaces and nature create the perfect setting for relaxation."
+        },
+        {
+          "slug": "convenient",
+          "icon_ref": "convenient",
+          "label": "Convenient and Connected",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784095003/convenient_ksgzgi.jpg",
+          "body": "Experience peace and convenience at CelestialEve, Ideally located with 4 major cities just within a 30km radius"
+        },
+        {
+          "slug": "one-price",
+          "icon_ref": "one-price",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784094989/one-price_bw3xkh.jpg",
+          "label": "One-Price Concept",
+          "body": "We keep it simple: our One-Price Concept ensures simple, transparent pricing with no hidden costs. Inclusions are clearly detailed per service, so you always know what to expect."
+        },
+        {
+          "slug": "celebrations",
+          "icon_ref": "celebrations",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784094880/celebrations_haiqzs.jpg",
+          "label": "Your Celebration Destination",
+          "body": "From weddings and birthdays to anniversaries and family reunions, our versatile spaces provide the ideal backdrop for life's most special moments."
+        },
+        {
+          "slug": "comfort",
+          "icon_ref": "comfort",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784095243/comfort_kbkonz.jpg",
+          "label": "Comfort Meets Convenience",
+          "body": "Relax in cozy accommodations with thoughtfully selected amenities that help you enjoy a comfortable, stress-free stay."
+        },
+        {
+          "slug": "memories",
+          "icon_ref": "memories",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784094875/memories_x8m2em.jpg",
+          "label": "Moments You'll Remember",
+          "body": "Whether you're here to celebrate, reconnect or simply unwind, every experience at CelestialEve is designed to create lasting memories."
+        },
+        {
+          "slug": "group-stays",
+          "icon_ref": "group-stays",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1784094720/group-stays_plej6w.jpg",
+          "label": "Ideal for Groups",
+          "body": "Whether you're planning a family vacation, friends' getaway or corporate retreat, CelestialEve offers comfortable spaces designed to bring everyone together."
+        }
+      ],
+      "quote": {
+        "quote": "what we love most is creating a place where guest feel cared for, connected and completely at ease.",
+        "author": "The CelestialEve Team"
+      },
+      "stats": [
+        {
+          "slug": "years",
+          "value": "5+",
+          "label": "Years of Hospitality",
+          "sort_order": 1
+        },
+        {
+          "slug": "guests",
+          "value": "1000+",
+          "label": "Happy Guests",
+          "sort_order": 2
+        },
+        {
+          "slug": "cities",
+          "value": "4",
+          "label": "Major Cities Within Easy Reach",
+          "sort_order": 3
+        },
+        {
+          "slug": "rating",
+          "value": "4.8/5",
+          "label": "Guest Rating",
+          "sort_order": 4
+        }
+      ]
+    },
+    {
+      "slug": "technologies",
+      "heading": "Technologies",
+      "display_layout": "icon-grid",
+      "note": "We intentionally do not support video conferencing. CelestialEve is designed to foster genuine, in-person interaction in a focused and inspiring environment.",
+      "items": [
+        {
+          "slug": "smart-tv",
+          "icon_ref": "Monitor",
+          "label": "Screen Smart TV",
+          "descriptor": "crisp visuals"
+        },
+        {
+          "slug": "sound",
+          "icon_ref": "Headphones",
+          "label": "High-Quality Sound",
+          "descriptor": "immersive audio"
+        },
+        {
+          "slug": "clickshare",
+          "icon_ref": "Cast",
+          "label": "Barco ClickShare",
+          "descriptor": "wireless presentations"
+        },
+        {
+          "slug": "flipchart",
+          "icon_ref": "LayoutTemplate",
+          "label": "Digital Flipchart",
+          "descriptor": "interactive whiteboarding"
+        },
+        {
+          "slug": "wifi",
+          "icon_ref": "Wifi",
+          "label": "Super-Fast Wi-Fi",
+          "descriptor": "seamless coverage"
+        },
+        {
+          "slug": "outlets",
+          "icon_ref": "PlugZap",
+          "label": "Power Outlets",
+          "descriptor": "stay connected"
+        }
+      ]
+    },
+    {
+      "slug": "amenities",
+      "heading": "Amenities",
+      "intro": "Each detail is designed to enhance your experience, ensuring comfort, productivity and inspiration throughout your time at CelestialEve.",
+      "display_layout": "photo-card-grid",
+      "items": [
+        {
+          "slug": "coffee-corner",
+          "icon_ref": "Coffee",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782719700/coffee-corner_fjrg5d.jpg",
+          "label": "Coffee Corner",
+          "body": "Enjoy a continuously stocked coffee corner with complimentary beverages to keep you refreshed throughout the day."
+        },
+        {
+          "slug": "natural-daylight",
+          "icon_ref": "Sun",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782719699/natural-daylight_bqduzx.jpg",
+          "label": "Natural Daylight",
+          "body": "Large windows flood the rooms with daylight, creating a bright, energising and productive work environment."
+        },
+        {
+          "slug": "inspiring-views",
+          "icon_ref": "Eye",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782719698/inspiring-views_hlaptz.jpg",
+          "label": "Inspiring Views",
+          "body": "Admire the serene views of the surrounding fields – a peaceful backdrop that fosters focus, creativity and calm."
+        },
+        {
+          "slug": "outdoor-terrace",
+          "icon_ref": "Trees",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782719710/outdoor-terrace_d8alsn.jpg",
+          "label": "Outdoor Terrace",
+          "body": "Step outside for a breath of fresh air. Ideal for informal chats, coffee breaks or simply enjoying nature between sessions."
+        },
+        {
+          "slug": "summer-house",
+          "icon_ref": "Home",
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782719712/summer-house_vivncy.jpg",
+          "label": "The Summer House",
+          "body": "A cozy, detached space ideal for breakout sessions, private calls or quiet focus – filled with natural light and views of the grounds."
+        }
+      ]
+    },
+    {
+      "slug": "room-inclusions",
+      "heading": "What's Included",
+      "intro": "Our One-Price concept means everything you need is included, with no surprises at checkout. Every stay at CelestialEve features:",
+      "display_layout": "inclusion-grid",
+      "items": [
+        {
+          "slug": "breakfast",
+          "icon_ref": "Utensils",
+          "label": "Breakfast Crafted for You",
+          "body": "Start your day the right way."
+        },
+        {
+          "slug": "drinks",
+          "icon_ref": "Coffee",
+          "label": "Drinks Your Way",
+          "body": "Help yourself – drinks are complimentary."
+        },
+        {
+          "slug": "bathroom",
+          "icon_ref": "Bath",
+          "label": "Private Bathroom",
+          "body": "Walk-in shower (and a bathtub in Executive Suite 2)."
+        },
+        {
+          "slug": "amenities",
+          "icon_ref": "Tv",
+          "label": "Modern Amenities",
+          "body": "Smart TV with easy casting."
+        },
+        {
+          "slug": "wifi",
+          "icon_ref": "Wifi",
+          "label": "Free High-Speed Wi-Fi",
+          "body": "Stay connected, indoors and outdoors."
+        },
+        {
+          "slug": "facilities",
+          "icon_ref": "Building2",
+          "label": "Access to all Facilities",
+          "body": "Terraces, Spa (fitness & sauna) and Summer House."
+        }
+      ]
+    }
+  ]
+}

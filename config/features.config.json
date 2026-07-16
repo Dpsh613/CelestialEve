@@ -1,0 +1,14 @@
+{
+  "hero_slideshow": true,
+  "hero_single_image": false,
+  "quick_navigation": true,
+  "gallery_lightbox": true,
+  "newsletter_signup": true,
+  "testimonials_section": true,
+  "faq_section": true,
+  "floating_contact_widget": true,
+  "blog": false,
+  "pre_header_bar": false,
+  "announcement_banner": false,
+  "pricing_visible": true
+}

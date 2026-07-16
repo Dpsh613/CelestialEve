@@ -1,0 +1,26 @@
+{
+  "members": [
+    {
+      "slug": "jonan-smith",
+      "name": "Jonan Smith",
+      "role": "Co-Founder & Host",
+      "bio_short": "Host and co-founder of CelestialEve",
+      "bio_long": "Host and co-founder of CelestialEve with a deep passion for hospitality.",
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783168358/story-hero_qpbsxe.jpg",
+      "image_alt": "Jonan Smit, Co-Founder and Host of CelestialEve",
+      "show_on_story": true,
+      "show_on_contact": true,
+      "signature_name": "Jonan Smit",
+      "signature_title": "Co-Founder & Host of CelestialEve®",
+      "personal_note": {
+        "eyebrow": "A PERSONAL NOTE",
+        "paragraphs": [
+          "While we created CelestialEve together, I now have the privilege of running the operations.",
+          "Welcoming guests here, seeing them relax, focus and connect in this environment is what makes all those years of effort worthwhile.",
+          "We look forward to sharing not just our property, but also the story and spirit behind it – with you."
+        ],
+        "closing_salutation": "With pride and joy,"
+      }
+    }
+  ]
+}

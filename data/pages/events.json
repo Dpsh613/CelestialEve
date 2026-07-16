@@ -1,0 +1,95 @@
+{
+  "hero_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782657349/hero-desktop_qauwbd.jpg",
+  "hero_mobile_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782657341/hero-mobile_gbdocq.jpg",
+  "hero_image_alt": "GROVEside host welcoming guests at a business event",
+  "page_eyebrow": "BUSINESS EVENTS",
+  "hero_headline": "Host your next corporate event in a private, nature-infused setting designed to inspire and impress.",
+  "page_intro_paragraphs": [
+    "Whether it's a networking event, team-building activity, product launch, seminar, workshop, strategic planning session, brainstorming meeting, client presentation, training program or company celebration, GROVEside offers the perfect backdrop for your business needs.",
+    "Surrounded by tranquil nature, our versatile spaces can be tailored to suit your event, ensuring a productive and memorable experience for you and your guests."
+  ],
+  "pricing_heading": "Pricing",
+  "pricing_paragraphs": [
+    "We provide a custom offer based on your event's specific needs and setup – just let us know what you are planning and we will take care of the rest.",
+    "Catering options are available for your convenience and can be tailored to suit your needs, with any catering services billed separately."
+  ],
+  "event_types": [
+    "networking event",
+    "team-building activity",
+    "product launch",
+    "seminar",
+    "board meeting",
+    "workshop",
+    "executive retreat",
+    "company anniversary",
+    "strategy session",
+    "press conference"
+  ],
+  "versatile_setup_heading": "Versatile Setup Across the Entire Property",
+  "versatile_setup_intro": "When you book GROVEside for an event, you enjoy exclusive use of the entire property.",
+  "versatile_setup_items": [
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065209/setup-indoor_ktvh5n.jpg",
+      "alt_text": "Indoor meeting space",
+      "caption": "Indoor spaces customisable for presentations, receptions or corporate parties."
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065234/setup-breakout_sjngwn.jpg",
+      "alt_text": "Breakout lounge area",
+      "caption": "Breakout zones, lounges and outdoor areas ready for informal sessions."
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065225/setup-summerhouse_wghzrb.jpg",
+      "alt_text": "The Summer House",
+      "caption": "Access to the Summer House for private calls or focused moments."
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065139/setup-terrace_gbwxjh.jpg",
+      "alt_text": "Private terrace",
+      "caption": "Direct connection to the private terraces for fresh-air networking and relaxed conversations."
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065110/setup-kitchen_oy6h8t.jpg",
+      "alt_text": "Kitchen facilities",
+      "caption": "Kitchen access."
+    }
+  ],
+  "tailored_heading": "Tailored Proposals and Personalised Support",
+  "tailored_body": "Let us bring your vision to life. We are here to assist with layout, logistics and planning support, ensuring a smooth, stress-free experience. Simply tell us your plans and we will handle the rest.",
+  "tailored_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783082602/tailored-support_zn3hdh.jpg",
+  "tailored_image_alt": "GROVEside team member providing personalised event support",
+  "gallery_images": [
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064382/event-1_zfa54j.jpg",
+      "alt_text": "Business event at GROVEside"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064374/event-2_r1nogd.jpg",
+      "alt_text": "Meeting in the Amazons Meadow"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064373/event-3_bgbvi5.jpg",
+      "alt_text": "Outdoor corporate reception"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064821/event-4_bxzlnh.jpg",
+      "alt_text": "Evening event under the canopy"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064373/event-5_wdz9if.jpg",
+      "alt_text": "Team workshop at GROVEside"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064393/event-6_qwbv0c.jpg",
+      "alt_text": "Corporate presentation"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064372/event-7_jouysr.jpg",
+      "alt_text": "Networking reception outdoors"
+    },
+    {
+      "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064425/event-8_dlelik.jpg",
+      "alt_text": "GROVEside fitness room"
+    }
+  ]
+}

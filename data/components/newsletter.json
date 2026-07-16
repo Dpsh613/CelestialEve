@@ -1,0 +1,10 @@
+{
+  "section_label": "JOIN OUR COMMUNITY",
+  "heading": "Experience CelestialEve alongside tose who value comfort,connection and inspiration. Discover Exclusive updates, thougthful stories and behind-the-scenes moments.",
+  "input_placeholder": "EMAIL",
+  "submit_label": "→",
+  "consent_text": "I agree to the <a href='/privacy-policy' class='underline'>Privacy Policy</a>",
+  "success_message": "Thank you for subscribing!",
+  "error_message": "Something went wrong. Please try again.",
+  "show_on_all_pages": true
+}
