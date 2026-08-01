@@ -1,0 +1,34 @@
+{
+  "hero_slug": "stay-hero",
+  "meta_title": "Stay at CelestialEve",
+  "meta_description": "Discover thoughtfully designed rooms, cozy shared spaces and warm hospitality where every stay feels like home.",
+  "hero_headline": "Designed Around Comfort",
+  "page_intro_paragraphs": [
+    "Every room at CelestialEve has been thoughtfully designed to feel warm, inviting and effortlessly comfortable.",
+    "From cozy cabins to spacious family suites, each stay blends modern amenities with natural surroundings, giving you the freedom to relax exactly the way you want."
+  ],
+  "living_experience": {
+    "eyebrow": "MORE THAN A ROOM",
+    "title": "Living at CelestialEve",
+    "description": "Wake slowly. Cook breakfast together. Wander through the gardens. Watch the sunset from the patio and end the evening beneath the stars. At CelestialEve, the little moments become the memories you'll treasure most.",
+    "quote": "Because the best memories are often made between the plans.",
+    "images": [
+      {
+        "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783841726/exterior-1_wfm8tp.jpg",
+        "mobile_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783843166/exterior-1_ucoogc.jpg",
+        "alt_text": "CelestialEve exterior 1"
+      },
+      {
+        "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783841765/exterior-2_bw9y0q.jpg",
+        "mobile_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783843213/exterior-2_bmatdz.jpg",
+        "alt_text": "CelestialEve exterior 2"
+      }
+    ]
+  },
+  "cta_ref": "stay-booking",
+
+  "availability": {
+    "available": true,
+    "booking_link": "/contact"
+  }
+}

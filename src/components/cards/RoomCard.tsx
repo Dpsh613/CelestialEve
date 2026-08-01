@@ -1,191 +1,142 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { Maximize2, BedDouble, Bath, Star, Euro, Info } from "lucide-react";
-import type { RoomData } from "@/types/pages";
-import { useLightbox } from "@/hooks/useLightbox";
-import dynamic from "next/dynamic";
-import { formatCurrency } from "@/lib/utils";
+import Link from "next/link";
+import { Bed, Maximize, Users, Bath, Check, ArrowRight } from "lucide-react";
+import { RoomData } from "@/types/pages"; 
+import { Button } from "@/components/ui/button"; 
 
-const LightboxGallery = dynamic(
-  () =>
-    import("@/components/interactive/LightboxGallery").then(
-      (mod) => mod.LightboxGallery,
-    ),
-  { ssr: false },
-);
-
-export interface RoomCardProps {
+interface RoomCardProps {
   room: RoomData;
   showPricing?: boolean;
+  index?: number; // Added to handle alternating layout
 }
 
-export function RoomCard({ room, showPricing }: RoomCardProps) {
-  const images = room.gallery_images || [];
-  const lightbox = useLightbox(images.length);
-
-  const [imageError, setImageError] = useState(false);
-
-  const firstImage = images.length > 0 ? images[0] : null;
-  const coverImage =
-    room.cover_image_ref ||
-    (firstImage ? firstImage.image_ref : "/images/placeholder.jpg");
-  const coverAlt = room.cover_image_alt || room.name;
-  const galleryTriggerLabel = room.gallery_trigger_label || "OPEN GALLERY";
-
-  const mappedImages = images.map((img) => ({
-    src: img.image_ref,
-    alt: img.alt_text || room.name,
-  }));
-
-  const areaText =
-    room.area_display || (room.area_sqm ? `${room.area_sqm}m²` : undefined);
-
-  const capacityText = room.capacity_label || "";
+export function RoomCard({ room, showPricing = true, index = 0 }: RoomCardProps) {
+  // If the index is odd (1, 3, 5), we reverse the layout
+  const isReversed = index % 2 !== 0;
 
   return (
-    <>
-      <article
-        className="p-6 md:p-8 -mx-6 md:-mx-8 my-2 md:my-4 rounded-2xl transition-colors duration-300 hover:bg-[#F4F4F4] group cursor-pointer"
-        onClick={() => lightbox.open(0)}
-      >
-        <div className="flex flex-col md:flex-row gap-12">
-          {/* Left Side: Image */}
-          <div className="shrink-0 w-full md:w-[320px] lg:w-[380px]">
-            <div
-              className={`relative w-full aspect-[4/3] rounded-xl overflow-hidden ${
-                imageError ? "bg-[#F0EDE8]" : "bg-gray-100"
-              }`}
-            >
-              {!imageError && (
-                <Image
-                  fill
-                  src={coverImage}
-                  alt={coverAlt}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  sizes="(min-width: 1024px) 380px, (min-width: 768px) 320px, 100vw"
-                  onError={() => setImageError(true)}
-                />
-              )}
-            </div>
+    <article
+      className={`relative flex flex-col ${
+        isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
+      } items-center group`}
+    >
+      {/* 1. IMAGE BLOCK (Takes up 65% of the width on desktop) */}
+      <div className="w-full lg:w-[65%] relative aspect-[4/3] lg:aspect-[16/10] overflow-hidden rounded-sm shadow-subtle z-0">
+        {room.cover_image_ref ? (
+          <Image
+            src={room.cover_image_ref}
+            alt={room.cover_image_alt || room.name}
+            fill
+            className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+            sizes="(max-width: 1024px) 100vw, 65vw"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-surface-alt text-text-muted">
+            <span className="text-body-base">Image unavailable</span>
           </div>
+        )}
+      </div>
 
-          {/* Right Side: Content */}
-          <div className="flex-1 flex flex-col">
-            {/* Row 1: Name & Button */}
-            <div className="flex flex-wrap gap-4 justify-between items-start">
-              <h2 className="font-display text-[28px] text-[#111] font-semibold">
-                {room.name}
-              </h2>
-              {mappedImages.length > 0 && (
-                <div className="border border-[#111] rounded-full px-5 py-2 text-[11px] tracking-[0.1em] uppercase text-[#111] group-hover:bg-[#111] group-hover:text-white transition-colors duration-300 whitespace-nowrap">
-                  {galleryTriggerLabel}
-                </div>
-              )}
+      {/* 2. TEXT BLOCK (Takes up 45% of width, overlapping the image slightly with a blur effect) */}
+      <div
+        className={`w-[92%] lg:w-[45%] bg-white/80 dark:bg-stone-950/80 backdrop-blur-xl border border-border-subtle shadow-2xl p-8 md:p-12 z-10 -mt-16 lg:mt-0 ${
+          isReversed ? "lg:-mr-[10%]" : "lg:-ml-[10%]"
+        }`}
+      >
+        {/* Room Type Eyebrow */}
+        <span className="block text-xs font-semibold tracking-[0.2em] text-brand-secondary uppercase mb-4">
+          {room.room_type}
+        </span>
+
+        {/* Room Title */}
+        <h3 className="text-3xl md:text-4xl font-display text-text-primary mb-6">
+          {room.name}
+        </h3>
+
+        {/* Elegant Meta Specs Line */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-secondary mb-8 pb-8 border-b border-border-subtle">
+          <span className="flex items-center gap-1.5">
+            <Users size={16} className="text-brand-secondary/70" />
+            {room.capacity.label}
+          </span>
+          <span className="text-border-subtle">|</span>
+          {room.area && (
+            <>
+              <span className="flex items-center gap-1.5">
+                <Maximize size={16} className="text-brand-secondary/70" />
+                {room.area.display}
+              </span>
+              <span className="text-border-subtle">|</span>
+            </>
+          )}
+          <span className="flex items-center gap-1.5">
+            <Bed size={16} className="text-brand-secondary/70" />
+            {room.bed_configuration}
+          </span>
+        </div>
+
+        {/* Description */}
+        <p className="text-base text-text-secondary leading-relaxed mb-8">
+          {room.description_short || room.description_long}
+        </p>
+
+        {/* Amenities (Simplified to look more elegant) */}
+        {room.amenities && room.amenities.length > 0 && (
+          <ul className="grid grid-cols-2 gap-y-3 gap-x-4 mb-10">
+            {room.amenities
+              .filter((a) => a.included)
+              .sort((a, b) => a.sort_order - b.sort_order)
+              .slice(0, 4)
+              .map((amenity) => (
+                <li
+                  key={amenity.slug}
+                  className="flex items-center gap-2 text-sm text-text-primary"
+                >
+                  <Check size={14} className="text-brand-secondary" />
+                  {amenity.title}
+                </li>
+              ))}
+          </ul>
+        )}
+
+        {/* Footer: Pricing & Actions */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-8 border-t border-border-subtle">
+          {/* Price */}
+          {showPricing && room.pricing && (
+            <div>
+              <div className="flex flex-col">
+                <span className="text-xs tracking-widest text-text-muted uppercase mb-1">
+                  Starting From
+                </span>
+                <span className="text-2xl font-display text-text-primary">
+                  {room.pricing.currency}{" "}
+                  {room.pricing.from_text ? "Request Rate" : room.pricing.single}
+                  {!room.pricing.from_text && (
+                    <span className="text-sm font-sans text-text-secondary ml-1">
+                      / night
+                    </span>
+                  )}
+                </span>
+              </div>
             </div>
+          )}
 
-            {/* Row 2: Capacity & Room count */}
-            {capacityText && (
-              <p className="text-[13px] tracking-[0.12em] uppercase text-[#888] font-medium mt-1">
-                {capacityText}
-              </p>
-            )}
-
-            {/* Row 3: Specs */}
-            <ul className="flex flex-col gap-[6px] mt-4">
-              {areaText && (
-                <li className="flex items-center gap-2">
-                  <Maximize2 className="size-4 text-[#111]" />
-                  <span className="text-[16px] text-[#111]">{areaText}</span>
-                </li>
-              )}
-              {room.bed_configuration && (
-                <li className="flex items-center gap-2">
-                  <BedDouble className="size-4 text-[#111]" />
-                  <span className="text-[16px] text-[#111]">
-                    {room.bed_configuration}
-                  </span>
-                </li>
-              )}
-              {room.bathroom_type && room.bathroom_type !== "none" && (
-                <li className="flex items-center gap-2">
-                  <Bath className="size-4 text-[#111]" />
-                  <span className="text-[16px] text-[#111] capitalize">
-                    {room.bathroom_type} bathroom
-                  </span>
-                </li>
-              )}
-              {room.bathroom_features?.map((feature, idx) => (
-                <li key={`bath-${idx}`} className="flex items-center gap-2">
-                  <Bath className="size-4 text-[#111]" />
-                  <span className="text-[16px] text-[#111]">{feature}</span>
-                </li>
-              ))}
-              {room.exclusive_features?.map((feature, idx) => (
-                <li key={`feat-${idx}`} className="flex items-center gap-2">
-                  <Star className="size-4 text-[#111]" />
-                  <span className="text-[16px] text-[#111]">{feature}</span>
-                </li>
-              ))}
-
-              {/* Pricing as a spec item */}
-              {showPricing && (room.rate_single || room.rate_double) && (
-                <li className="flex items-center gap-2">
-                  <Euro className="size-4 text-[#111]" />
-                  <span className="text-[16px] text-[#111]">
-                    Rate per night: {room.rate_from_text && "from "}
-                    {room.rate_single && (
-                      <>
-                        {formatCurrency(room.rate_single, room.rate_currency)}{" "}
-                        (single)
-                      </>
-                    )}
-                    {room.rate_single && room.rate_double && " · "}
-                    {room.rate_double && (
-                      <>
-                        {formatCurrency(room.rate_double, room.rate_currency)}{" "}
-                        (double)
-                      </>
-                    )}
-                  </span>
-                </li>
-              )}
-
-              {/* Tomorrowland note */}
-              {room.rate_note && (
-                <li className="flex items-start gap-2 mt-1">
-                  <Info className="size-4 text-[#888] shrink-0 mt-[2px]" />
-                  <span className="text-[13px] italic text-[#888]">
-                    {room.rate_note}
-                  </span>
-                </li>
-              )}
-            </ul>
-
-            {/* Row 4: Description */}
-            {(room.description_long || room.description_short) && (
-              <p className="text-[15px] text-[#111] leading-relaxed mt-4 max-w-[520px]">
-                {room.description_long || room.description_short}
-              </p>
-            )}
+          {/* Buttons */}
+          <div className="flex items-center gap-4">
+            <Link href={`/stay/book?room=${room.slug}` as any} className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto bg-stone-900 text-white hover:bg-stone-800 rounded-none px-8 py-6 text-sm tracking-wide group">
+                Reserve
+                <ArrowRight
+                  size={16}
+                  className="ml-2 transition-transform group-hover:translate-x-1"
+                />
+              </Button>
+            </Link>
           </div>
         </div>
-      </article>
-
-      {mappedImages.length > 0 && (
-        <LightboxGallery
-          isOpen={lightbox.isOpen}
-          onClose={lightbox.close}
-          images={mappedImages}
-          title={room.name}
-          subtitle={capacityText}
-          currentIndex={lightbox.currentIndex}
-          next={lightbox.next}
-          prev={lightbox.prev}
-          goTo={lightbox.goTo}
-        />
-      )}
-    </>
+      </div>
+    </article>
   );
 }

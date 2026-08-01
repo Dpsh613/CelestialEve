@@ -12,7 +12,7 @@ export interface CTABlock {
   show_divider_above?: boolean;
 }
 
-// discover component
+// discover
 
 export interface DiscoverItem {
   slug: string;
@@ -41,6 +41,7 @@ export interface DiscoverSection {
   layout?: "grid" | "masonry" | "alternating" | "carousel";
   items: DiscoverItem[];
 }
+
 // feature
 
 export interface FeatureItem {

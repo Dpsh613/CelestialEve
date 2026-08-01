@@ -67,7 +67,7 @@
   --radius: var(--radius-base);
 }
 
-/* Note: dark mode not implemented — GROVEside is a light-only design system */
+/* Note: dark mode not implemented — CelestialEve is a light-only design system */
 
 @theme inline {
   /* Breakpoints */

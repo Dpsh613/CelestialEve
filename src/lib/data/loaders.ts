@@ -12,6 +12,7 @@ import {
   FeatureGroup,
   OnePriceConcept,
   EventsPageData,
+  StayPageData,
   SpaceData,
   RoomData,
   ServiceData,
@@ -96,11 +97,18 @@ export const getTeam = cache(async (): Promise<{ members: TeamMember[] }> => {
 
 // Page loaders
 // 1. about section
-
+// home Page
 export const getHomePageData = cache(async (): Promise<HomePageData> => {
   return readJson<HomePageData>(
     path.join(DATA_DIR, "pages", "home.json"),
     {} as HomePageData,
+  );
+});
+
+export const getStayPageData = cache(async (): Promise<StayPageData> => {
+  return readJson<StayPageData>(
+    path.join(DATA_DIR, "pages", "stay.json"),
+    {} as StayPageData,
   );
 });
 
@@ -141,7 +149,7 @@ export const getOnePriceConcept = cache(
   },
 );
 
-// meeting-spaces-page
+// space
 export const getAllSpaces = cache(
   async (): Promise<{ spaces: SpaceData[] }> => {
     return readJson<{ spaces: SpaceData[] }>(
@@ -159,7 +167,7 @@ export const getSpacesByServiceSlug = cache(
   },
 );
 
-// rooms-page
+// rooms
 export const getAllRooms = cache(async (): Promise<{ rooms: RoomData[] }> => {
   return readJson<{ rooms: RoomData[] }>(
     path.join(DATA_DIR, "pages", "rooms.json"),

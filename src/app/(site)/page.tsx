@@ -34,10 +34,7 @@ export default async function Page() {
   const homeData = await getHomePageData();
   const featuresData = await getFeatureGroup("why-choose");
   const valuesData = await getValuesData();
-
-  // FIXED: Changed from "discover-sections" to "discover-section" to correctly match JSON
   const discoverData = await getDiscoverSection("discover-sections");
-
   const testimonialsData = await getTestimonialsData();
 
   if (!heroData || !homeData) return null;

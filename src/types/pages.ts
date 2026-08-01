@@ -16,7 +16,7 @@ export interface HeroContent {
     text: string;
     emphasis: boolean;
   }[];
-  subheadline?: "string";
+  subheadline?: string;
   overlay_opacity?: number;
   slideshow_images?: HeroImage[];
   single_image_ref?: string;
@@ -30,8 +30,8 @@ export interface HeroContent {
 
 export interface HomePageData {
   meta_title: string;
-  meta_description: string;
   hero: {
+    meta_description: string;
     eyebrow_text?: string;
     headline: string;
     headline_emphasis?: string;
@@ -106,43 +106,6 @@ export interface ServiceData {
   amenities_ref?: string;
   cta_section_ref?: string;
   sort_order: number;
-}
-
-// meeting-spaces Page interfaces
-export interface SpaceData {
-  slug: string;
-  parent_service_slug: string;
-  status: "published" | "draft";
-  name: string;
-  capacity_min?: number;
-  capacity_max: number;
-  capacity_label: string;
-  area_sqm?: number;
-  area_display?: string;
-  layout_styles?: string[];
-  special_features?: string[];
-  description_short: string;
-  description_long: string;
-  cover_image_ref?: string;
-  cover_image_alt?: string;
-  gallery_images?: HeroImage[];
-  gallery_trigger_label?: string;
-  sort_order: number;
-}
-
-export interface RoomData extends SpaceData {
-  room_type: "standard" | "deluxe" | "suite" | "custom";
-  room_count: number;
-  max_guests: number;
-  bed_configuration: string;
-  bathroom_type: "en-suite" | "shared" | "none";
-  bathroom_features?: string[];
-  rate_single?: number;
-  rate_double?: number;
-  rate_currency: string;
-  rate_from_text: boolean;
-  rate_note?: string;
-  exclusive_features?: string[];
 }
 
 // story-page
@@ -251,6 +214,83 @@ export interface EventsPageData {
     alt_text: string;
   }[];
 }
-// updated data for stay page
 
-export interface StayPageData {}
+// ----- stay page
+
+export interface Capacity {
+  min?: number;
+  max: number;
+  label: string;
+}
+
+export interface Area {
+  sqm?: number;
+  display?: string;
+}
+
+export interface Pricing {
+  single?: number;
+  double?: number;
+  currency: string;
+  from_text: boolean;
+  note?: string;
+}
+
+export interface SpaceData {
+  slug: string;
+  parent_service_slug: string;
+  status: "published" | "draft";
+  name: string;
+  capacity: Capacity;
+  area?: Area;
+  layout_styles?: string[];
+  special_features?: string[];
+  description_short: string;
+  description_long: string;
+  cover_image_ref?: string;
+  cover_image_alt?: string;
+  gallery_images?: HeroImage[];
+  gallery_trigger_label?: string;
+  sort_order: number;
+}
+
+interface Amenity {
+  slug: string;
+  icon_ref?: string;
+  title: string;
+  short_description?: string;
+  included: boolean;
+  sort_order: number;
+}
+
+export interface RoomData extends SpaceData {
+  room_type: "standard" | "deluxe" | "suite" | "custom";
+  bed_configuration: string;
+  bathroom_type: "en-suite" | "shared" | "none";
+  bathroom_features?: string[];
+  pricing?: Pricing;
+  room_features?: string[];
+  amenities: Amenity[];
+}
+
+export interface LifestyleSection {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  images: HeroImage[];
+  quote?: string;
+}
+
+export interface StayPageData {
+  hero_slug: string;
+  meta_title: string;
+  meta_description: string;
+  hero_headline?: string;
+  page_intro_paragraphs?: string[];
+  living_experience?: LifestyleSection;
+  cta_ref?: string;
+  availability?: {
+    available: boolean;
+    booking_link?: string;
+  };
+}
