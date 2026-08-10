@@ -4,6 +4,8 @@ import { HeroSplit } from "@/components/sections/HeroSplit";
 import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
 import { RoomsSection } from "@/components/sections/RoomsSection";
 import { SectionReveal } from "@/components/animation/SectionReveal";
+// IMPORT YOUR NEW COMPONENT
+import { LivingExperience } from "@/components/sections/LivingExperience";
 
 import {
   getHeroBySlug,
@@ -23,7 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StayPage() {
-  // Fetch all required data in parallel for optimal performance
   const [heroData, stayData, rooms] = await Promise.all([
     getHeroBySlug("stay-hero"),
     getStayPageData(),
@@ -34,18 +35,16 @@ export default async function StayPage() {
     return notFound();
   }
 
-  const isAvailable = stayData.availability?.available ?? true;
-  // const bookingLink = stayData.availability?.booking_link || "/contact";
-
   return (
     <main className="flex flex-col">
-      {/* 1. Hero Section (from hero.json) */}
+      {/* 1. Hero Section */}
       {heroData.type === "split" ? (
         <HeroSplit hero={heroData} />
       ) : (
         <HeroSlideshow hero={heroData} />
       )}
-      {/* 2. Page Intro (from stay.json) */}
+
+      {/* 2. Page Intro */}
       {stayData.page_intro_paragraphs &&
         stayData.page_intro_paragraphs.length > 0 && (
           <section className="section-padding bg-surface-default">
@@ -65,40 +64,15 @@ export default async function StayPage() {
             </div>
           </section>
         )}
-      <hr className="border-border-subtle" />
-      {/* 3. Rooms Section (from rooms.json) */}
+
+      {/* 3. Rooms Section */}
       {rooms.length > 0 && <RoomsSection rooms={rooms} />}
-      <hr className="border-border-subtle" />
-      {/* 6. Living Experience / Quote (from stay.json) */}
-      {stayData.living_experience && (
-        <section className="section-padding bg-surface-alt">
-          <div className="container-content">
-            <SectionReveal>
-              <div className="max-w-4xl mx-auto text-center space-y-6">
-                {stayData.living_experience.eyebrow && (
-                  <span className="text-xs font-semibold tracking-widest text-brand-secondary uppercase">
-                    {stayData.living_experience.eyebrow}
-                  </span>
-                )}
-                <h2 className="text-section-h2 font-display text-text-primary">
-                  {stayData.living_experience.title}
-                </h2>
-                <p className="text-body-large text-text-secondary leading-relaxed">
-                  {stayData.living_experience.description}
-                </p>
-                {stayData.living_experience.quote && (
-                  <blockquote className="mt-8 pt-8 border-t border-border-subtle">
-                    <p className="text-xl md:text-2xl font-display italic text-text-primary">
-                      "{stayData.living_experience.quote}"
-                    </p>
-                  </blockquote>
-                )}
-              </div>
-            </SectionReveal>
-          </div>
-        </section>
+
+      {/* 6. Living Experience / Amenities Comparison (NEW) */}
+
+      {stayData.living_experience && rooms && (
+        <LivingExperience data={stayData.living_experience} rooms={rooms} />
       )}
-      {/* 7. Final CTA Section (from stay.json availability) */}
     </main>
   );
 }

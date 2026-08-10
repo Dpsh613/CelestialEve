@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bed, Maximize, Users, Bath, Check, ArrowRight } from "lucide-react";
-import { RoomData } from "@/types/pages"; 
-import { Button } from "@/components/ui/button"; 
+import { RoomData } from "@/types/pages";
+import { Button } from "@/components/ui/button";
 
 interface RoomCardProps {
   room: RoomData;
@@ -12,7 +12,11 @@ interface RoomCardProps {
   index?: number; // Added to handle alternating layout
 }
 
-export function RoomCard({ room, showPricing = true, index = 0 }: RoomCardProps) {
+export function RoomCard({
+  room,
+  showPricing = true,
+  index = 0,
+}: RoomCardProps) {
   // If the index is odd (1, 3, 5), we reverse the layout
   const isReversed = index % 2 !== 0;
 
@@ -82,42 +86,21 @@ export function RoomCard({ room, showPricing = true, index = 0 }: RoomCardProps)
           {room.description_short || room.description_long}
         </p>
 
-        {/* Amenities (Simplified to look more elegant) */}
-        {room.amenities && room.amenities.length > 0 && (
-          <ul className="grid grid-cols-2 gap-y-3 gap-x-4 mb-10">
-            {room.amenities
-              .filter((a) => a.included)
-              .sort((a, b) => a.sort_order - b.sort_order)
-              .slice(0, 4)
-              .map((amenity) => (
-                <li
-                  key={amenity.slug}
-                  className="flex items-center gap-2 text-sm text-text-primary"
-                >
-                  <Check size={14} className="text-brand-secondary" />
-                  {amenity.title}
-                </li>
-              ))}
-          </ul>
-        )}
-
         {/* Footer: Pricing & Actions */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-8 border-t border-border-subtle">
           {/* Price */}
+
           {showPricing && room.pricing && (
             <div>
               <div className="flex flex-col">
-                <span className="text-xs tracking-widest text-text-muted uppercase mb-1">
-                  Starting From
+                <span className="text-[10px] md:text-xs tracking-widest text-text-muted uppercase mb-1">
+                  {room.pricing.from_text ? "Starting From" : "Rate"}
                 </span>
-                <span className="text-2xl font-display text-text-primary">
-                  {room.pricing.currency}{" "}
-                  {room.pricing.from_text ? "Request Rate" : room.pricing.single}
-                  {!room.pricing.from_text && (
-                    <span className="text-sm font-sans text-text-secondary ml-1">
-                      / night
-                    </span>
-                  )}
+                <span className="text-xl md:text-2xl font-display text-text-primary">
+                  {room.pricing.currency} {room.pricing.single}
+                  <span className="text-xs md:text-sm font-sans text-text-secondary ml-1">
+                    / night
+                  </span>
                 </span>
               </div>
             </div>
@@ -125,7 +108,10 @@ export function RoomCard({ room, showPricing = true, index = 0 }: RoomCardProps)
 
           {/* Buttons */}
           <div className="flex items-center gap-4">
-            <Link href={`/stay/book?room=${room.slug}` as any} className="w-full sm:w-auto">
+            <Link
+              href={`/stay/book?room=${room.slug}` as any}
+              className="w-full sm:w-auto"
+            >
               <Button className="w-full sm:w-auto bg-stone-900 text-white hover:bg-stone-800 rounded-none px-8 py-6 text-sm tracking-wide group">
                 Reserve
                 <ArrowRight

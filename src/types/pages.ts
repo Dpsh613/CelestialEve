@@ -254,7 +254,7 @@ export interface SpaceData {
   sort_order: number;
 }
 
-interface Amenity {
+export interface Amenity {
   slug: string;
   icon_ref?: string;
   title: string;
@@ -273,11 +273,15 @@ export interface RoomData extends SpaceData {
   amenities: Amenity[];
 }
 
-export interface LifestyleSection {
+export interface LivingExperienceData {
   eyebrow?: string;
   title: string;
   description: string;
-  images: HeroImage[];
+  images: {
+    image_ref: string;
+    mobile_image_ref: string;
+    alt_text: string;
+  }[];
   quote?: string;
 }
 
@@ -287,7 +291,7 @@ export interface StayPageData {
   meta_description: string;
   hero_headline?: string;
   page_intro_paragraphs?: string[];
-  living_experience?: LifestyleSection;
+  living_experience?: LivingExperienceData;
   cta_ref?: string;
   availability?: {
     available: boolean;

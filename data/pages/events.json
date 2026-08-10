@@ -1,95 +1,123 @@
 {
   "hero_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782657349/hero-desktop_qauwbd.jpg",
   "hero_mobile_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782657341/hero-mobile_gbdocq.jpg",
-  "hero_image_alt": "CelestialEve host welcoming guests at a business event",
-  "page_eyebrow": "BUSINESS EVENTS",
-  "hero_headline": "Host your next corporate event in a private, nature-infused setting designed to inspire and impress.",
+  "hero_image_alt": "Guests enjoying a relaxed gathering at CelestialEve",
+  "page_eyebrow": "EVENTS, CELEBRATIONS & EXPERIENCES",
+  "hero_headline": "Come together, celebrate and make yourself at home.",
   "page_intro_paragraphs": [
-    "Whether it's a networking event, team-building activity, product launch, seminar, workshop, strategic planning session, brainstorming meeting, client presentation, training program or company celebration, CelestialEve offers the perfect backdrop for your business needs.",
-    "Surrounded by tranquil nature, our versatile spaces can be tailored to suit your event, ensuring a productive and memorable experience for you and your guests."
+    "CelestialEve is a place for more than just a stay. From intimate celebrations and family gatherings to relaxed getaways and company events, our spaces are designed to bring people together and make every occasion feel special.",
+    "Enjoy the freedom of a peaceful setting where you can celebrate, reconnect, unwind and create your own experience. Whether you're planning a wedding, birthday, reunion, weekend gathering or corporate retreat, CelestialEve gives you the space and comfort to make it your own."
   ],
-  "pricing_heading": "Pricing",
+  "pricing_heading": "Simple, Flexible Pricing",
   "pricing_paragraphs": [
-    "We provide a custom offer based on your event's specific needs and setup – just let us know what you are planning and we will take care of the rest.",
-    "Catering options are available for your convenience and can be tailored to suit your needs, with any catering services billed separately."
+    "Every gathering is different, so we create offers based on the size of your group, the spaces you need and the experience you have in mind.",
+    "We keep our pricing simple and transparent, with inclusions clearly explained upfront. Catering, activities and additional services can be arranged according to your plans."
   ],
   "event_types": [
-    "networking event",
-    "team-building activity",
-    "product launch",
-    "seminar",
-    "board meeting",
-    "workshop",
-    "executive retreat",
-    "company anniversary",
-    "strategy session",
-    "press conference"
+    "weddings",
+    "birthday celebrations",
+    "anniversaries",
+    "family reunions",
+    "friends' getaways",
+    "private celebrations",
+    "corporate retreats",
+    "team gatherings",
+    "workshops and meetings",
+    "weekend group stays"
   ],
-  "versatile_setup_heading": "Versatile Setup Across the Entire Property",
-  "versatile_setup_intro": "When you book CelestialEve for an event, you enjoy exclusive use of the entire property.",
+  "versatile_setup_heading": "Make the Space Your Own",
+  "versatile_setup_intro": "From relaxed afternoons in the garden to lively celebrations indoors, CelestialEve offers flexible spaces that can adapt to the way you want to spend your time together.",
   "versatile_setup_items": [
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065209/setup-indoor_ktvh5n.jpg",
-      "alt_text": "Indoor meeting space",
-      "caption": "Indoor spaces customisable for presentations, receptions or corporate parties."
+      "alt_text": "Indoor gathering space at CelestialEve",
+      "caption": "Comfortable indoor spaces for dinners, celebrations, meetings and relaxed gatherings."
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065234/setup-breakout_sjngwn.jpg",
-      "alt_text": "Breakout lounge area",
-      "caption": "Breakout zones, lounges and outdoor areas ready for informal sessions."
+      "alt_text": "Relaxed lounge and gathering area",
+      "caption": "Cozy lounges and shared spaces where guests can relax, talk and spend time together."
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065225/setup-summerhouse_wghzrb.jpg",
-      "alt_text": "The Summer House",
-      "caption": "Access to the Summer House for private calls or focused moments."
+      "alt_text": "Private summer house at CelestialEve",
+      "caption": "A quieter corner for reading, relaxing, private conversations or simply enjoying some time away."
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065139/setup-terrace_gbwxjh.jpg",
-      "alt_text": "Private terrace",
-      "caption": "Direct connection to the private terraces for fresh-air networking and relaxed conversations."
+      "alt_text": "Private outdoor terrace",
+      "caption": "Outdoor terraces for morning coffee, long lunches, evening drinks and conversations under the open sky."
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783065110/setup-kitchen_oy6h8t.jpg",
-      "alt_text": "Kitchen facilities",
-      "caption": "Kitchen access."
+      "alt_text": "Shared kitchen at CelestialEve",
+      "caption": "A welcoming kitchen where guests can prepare meals, cook together and enjoy the feeling of home."
     }
   ],
-  "tailored_heading": "Tailored Proposals and Personalised Support",
-  "tailored_body": "Let us bring your vision to life. We are here to assist with layout, logistics and planning support, ensuring a smooth, stress-free experience. Simply tell us your plans and we will handle the rest.",
+  "experiences_heading": "Things to Enjoy Along the Way",
+  "experiences_intro": "Your time at CelestialEve doesn't have to follow a schedule. Spend the day exploring, playing, cooking, relaxing or simply enjoying each other's company.",
+  "experiences": [
+    {
+      "title": "Gather Around the Table",
+      "description": "Cook together in the shared kitchen, enjoy a long meal or turn dinner into an evening everyone remembers."
+    },
+    {
+      "title": "Slow Down Outdoors",
+      "description": "Take a walk, enjoy the gardens, sit on the terrace or find a quiet corner to simply do nothing."
+    },
+    {
+      "title": "Play & Unwind",
+      "description": "Make time for games, outdoor activities and easygoing moments with family and friends."
+    },
+    {
+      "title": "Evenings Together",
+      "description": "Gather around for a relaxed evening, share stories, enjoy good food and make the most of your time together."
+    },
+    {
+      "title": "Bring Your Four-Legged Friends",
+      "description": "Where possible, your stay can include your pets too, giving the whole family a chance to enjoy the escape together."
+    },
+    {
+      "title": "Create Your Own Celebration",
+      "description": "From intimate gatherings to larger occasions, shape the space and atmosphere around the way you want to celebrate."
+    }
+  ],
+  "tailored_heading": "We'll Help Bring Your Plans Together",
+  "tailored_body": "Planning a celebration or group stay should feel exciting, not stressful. Tell us what you have in mind and we'll help you find the right spaces, accommodation and additional arrangements for your group. From setting up the venue to arranging catering or activities, we're here to make your stay feel effortless.",
   "tailored_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783082602/tailored-support_zn3hdh.jpg",
-  "tailored_image_alt": "CelestialEve team member providing personalised event support",
+  "tailored_image_alt": "CelestialEve team member helping guests plan their stay",
   "gallery_images": [
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064382/event-1_zfa54j.jpg",
-      "alt_text": "Business event at CelestialEve"
+      "alt_text": "Guests gathering at CelestialEve"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064374/event-2_r1nogd.jpg",
-      "alt_text": "Meeting in the Amazons Meadow"
+      "alt_text": "Guests enjoying an outdoor gathering"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064373/event-3_bgbvi5.jpg",
-      "alt_text": "Outdoor corporate reception"
+      "alt_text": "Outdoor celebration at CelestialEve"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064821/event-4_bxzlnh.jpg",
-      "alt_text": "Evening event under the canopy"
+      "alt_text": "Evening gathering at CelestialEve"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064373/event-5_wdz9if.jpg",
-      "alt_text": "Team workshop at CelestialEve"
+      "alt_text": "Guests enjoying a shared activity"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064393/event-6_qwbv0c.jpg",
-      "alt_text": "Corporate presentation"
+      "alt_text": "Private gathering at CelestialEve"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064372/event-7_jouysr.jpg",
-      "alt_text": "Networking reception outdoors"
+      "alt_text": "Guests socializing outdoors"
     },
     {
       "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783064425/event-8_dlelik.jpg",
-      "alt_text": "CelestialEve fitness room"
+      "alt_text": "Leisure and wellness space at CelestialEve"
     }
   ]
 }
