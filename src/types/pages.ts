@@ -30,8 +30,8 @@ export interface HeroContent {
 
 export interface HomePageData {
   meta_title: string;
+  meta_description: string;
   hero: {
-    meta_description: string;
     eyebrow_text?: string;
     headline: string;
     headline_emphasis?: string;
