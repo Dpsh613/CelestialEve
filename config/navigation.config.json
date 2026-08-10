@@ -7,32 +7,20 @@
       "open_in_new_tab": false
     },
     {
-      "label": "Meeting Spaces",
-      "path": "/meeting-spaces",
+      "label": "Stay",
+      "path": "/stay",
       "show": true,
       "open_in_new_tab": false
     },
     {
-      "label": "Business Events",
-      "path": "/business-events",
-      "show": true,
-      "open_in_new_tab": false
-    },
-    {
-      "label": "Stay the Night",
-      "path": "/stay-the-night",
+      "label": "Events",
+      "path": "/events",
       "show": true,
       "open_in_new_tab": false
     },
     {
       "label": "Our Story",
       "path": "/our-story",
-      "show": true,
-      "open_in_new_tab": false
-    },
-    {
-      "label": "Practical Info",
-      "path": "/practical-info",
       "show": true,
       "open_in_new_tab": false
     },
