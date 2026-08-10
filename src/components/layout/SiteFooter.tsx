@@ -121,7 +121,7 @@ export async function SiteFooter() {
       <div className="mt-[85px] px-[50px] lg:px-[65px]">
         <div className="flex flex-col md:flex-row justify-between items-center gap-5">
           <div className="text-[13px] font-bold tracking-[0.14em] uppercase text-white text-center">
-            ALL RIGHTS RESERVED GROVESIDE®
+            ALL RIGHTS RESERVED CelestialEve®
             <span className="mx-2 text-white/50">•</span>
             <Link
               href="/privacy-policy"

@@ -57,14 +57,9 @@
       "text_position": "bottom",
       "slideshow_images": [
         {
-          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783841726/exterior-1_wfm8tp.jpg",
-          "mobile_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783843166/exterior-1_ucoogc.jpg",
-          "alt_text": "CelestialEve exterior 1"
-        },
-        {
-          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783841765/exterior-2_bw9y0q.jpg",
-          "mobile_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1783843213/exterior-2_bmatdz.jpg",
-          "alt_text": "CelestialEve exterior 2"
+          "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782970100/gallery-01_sl0o9x.jpg",
+          "mobile_image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782970100/gallery-01_sl0o9x.jpg",
+          "alt_text": "CelestialEve Executive Suite"
         }
       ]
     }

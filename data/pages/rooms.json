@@ -29,7 +29,7 @@
       "gallery_images": [
         {
           "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782970212/gallery-01_sv1qrt.jpg",
-          "alt_text": "Standard Room at GROVEside"
+          "alt_text": "Standard Room at CelestialEve"
         }
       ],
       "gallery_trigger_label": "OPEN GALLERY",
@@ -65,7 +65,7 @@
       "gallery_images": [
         {
           "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782970053/gallery-01_t8r6pa.jpg",
-          "alt_text": "Deluxe Room at GROVEside"
+          "alt_text": "Deluxe Room at CelestialEve"
         }
       ],
       "gallery_trigger_label": "OPEN GALLERY",
@@ -103,7 +103,7 @@
       "gallery_images": [
         {
           "image_ref": "https://res.cloudinary.com/dsbslj3nb/image/upload/v1782970100/gallery-01_sl0o9x.jpg",
-          "alt_text": "Executive Suite at GROVEside"
+          "alt_text": "Executive Suite at CelestialEve"
         }
       ],
       "gallery_trigger_label": "OPEN GALLERY",
