@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Users, Maximize } from "lucide-react";
 import { SectionReveal } from "@/components/animation/SectionReveal";
+import { DepthReveal } from "@/components/animation/DepthReveal";
+import { Tilt3D } from "@/components/animation/Tilt3D";
 
 /** Pragmatic shape of data/pages/spaces.json (flat fields). */
 export interface SharedSpace {
@@ -56,26 +58,27 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                 key={space.slug}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
               >
-                <SectionReveal
-                  direction={imageFirst ? "right" : "left"}
+                <DepthReveal
                   className={`lg:col-span-7 ${imageFirst ? "" : "lg:order-2"}`}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-inset group">
-                    {space.cover_image_ref ? (
-                      <Image
-                        src={space.cover_image_ref}
-                        alt={space.cover_image_alt || space.name}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover transition-transform duration-slow ease-out group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-text-muted">
-                        <span className="text-body-base">Image unavailable</span>
-                      </div>
-                    )}
-                  </div>
-                </SectionReveal>
+                  <Tilt3D maxTilt={3}>
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-inset group">
+                      {space.cover_image_ref ? (
+                        <Image
+                          src={space.cover_image_ref}
+                          alt={space.cover_image_alt || space.name}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          className="object-cover transition-transform duration-slow ease-out group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center text-text-muted">
+                          <span className="text-body-base">Image unavailable</span>
+                        </div>
+                      )}
+                    </div>
+                  </Tilt3D>
+                </DepthReveal>
 
                 <SectionReveal
                   direction={imageFirst ? "left" : "right"}

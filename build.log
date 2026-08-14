@@ -6,3 +6,33 @@
 - Environments: .env.local
 
   Creating an optimized production build ...
+✓ Compiled successfully in 2.7min
+  Running TypeScript ...
+  Finished TypeScript in 2.1min ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/13) ...
+  Generating static pages using 1 worker (3/13) 
+  Generating static pages using 1 worker (6/13) 
+  Generating static pages using 1 worker (9/13) 
+✓ Generating static pages using 1 worker (13/13) in 18.1s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/contact
+├ ƒ /api/newsletter
+├ ○ /contact
+├ ○ /events
+├ ○ /gallery
+├ ○ /our-story
+├ ○ /privacy-policy
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+└ ○ /stay
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

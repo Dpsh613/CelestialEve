@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { HeroSplit } from "@/components/sections/HeroSplit";
 import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
 import { RoomsSection } from "@/components/sections/RoomsSection";
-import { SectionReveal } from "@/components/animation/SectionReveal";
+import { DepthReveal } from "@/components/animation/DepthReveal";
 import { LivingExperience } from "@/components/sections/LivingExperience";
 import { SpacesSection } from "@/components/sections/SpacesSection";
 import { AvailabilityCTA } from "@/components/sections/AvailabilityCTA";
@@ -53,18 +53,15 @@ export default async function StayPage() {
         stayData.page_intro_paragraphs.length > 0 && (
           <section className="section-padding bg-surface-default">
             <div className="container-content">
-              <SectionReveal>
-                <div className="max-w-3xl mx-auto text-center space-y-6">
-                  {stayData.page_intro_paragraphs.map((paragraph, idx) => (
-                    <p
-                      key={idx}
-                      className="text-body-large text-text-secondary leading-relaxed"
-                    >
+              <div className="max-w-3xl mx-auto text-center space-y-6">
+                {stayData.page_intro_paragraphs.map((paragraph, idx) => (
+                  <DepthReveal key={idx} delay={idx * 0.12}>
+                    <p className="text-body-large text-text-secondary leading-relaxed">
                       {paragraph}
                     </p>
-                  ))}
-                </div>
-              </SectionReveal>
+                  </DepthReveal>
+                ))}
+              </div>
             </div>
           </section>
         )}

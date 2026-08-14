@@ -1,6 +1,7 @@
 import { RoomData } from "@/types/pages"; // Adjust path if needed
 import { RoomCard } from "@/components/cards/RoomCard";
-import { SectionReveal } from "@/components/animation/SectionReveal"; // Assuming this exists from your previous code
+import { SectionReveal } from "@/components/animation/SectionReveal";
+import { DepthReveal } from "@/components/animation/DepthReveal";
 
 interface RoomsSectionProps {
   rooms: RoomData[];
@@ -45,11 +46,15 @@ export function RoomsSection({
         </SectionReveal>
 
         {/* Rooms List */}
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-20 md:gap-28">
           {sortedRooms.map((room, index) => (
-            <SectionReveal key={room.slug} delay={index * 0.1}>
-              <RoomCard room={room} showPricing={showPricing} />
-            </SectionReveal>
+            <DepthReveal key={room.slug} delay={index * 0.05}>
+              <RoomCard
+                room={room}
+                showPricing={showPricing}
+                index={index}
+              />
+            </DepthReveal>
           ))}
         </div>
       </div>

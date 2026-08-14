@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Bed, Maximize, Users, Bath, Check, ArrowRight } from "lucide-react";
 import { RoomData } from "@/types/pages";
 import { Button } from "@/components/ui/button";
+import { Tilt3D } from "@/components/animation/Tilt3D";
 
 interface RoomCardProps {
   room: RoomData;
@@ -21,13 +22,18 @@ export function RoomCard({
   const isReversed = index % 2 !== 0;
 
   return (
-    <article
-      className={`relative flex flex-col ${
-        isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
-      } items-center group`}
-    >
+    <Tilt3D className="w-full">
+      <article
+        className={`relative flex flex-col ${
+          isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
+        } items-center group`}
+        style={{ transformStyle: "preserve-3d" }}
+      >
       {/* 1. IMAGE BLOCK (Takes up 65% of the width on desktop) */}
-      <div className="w-full lg:w-[65%] relative aspect-[4/3] lg:aspect-[16/10] overflow-hidden rounded-sm shadow-subtle z-0">
+      <div
+        className="w-full lg:w-[65%] relative aspect-[4/3] lg:aspect-[16/10] overflow-hidden rounded-sm shadow-subtle z-0"
+        style={{ transform: "translateZ(0px)" }}
+      >
         {room.cover_image_ref ? (
           <Image
             src={room.cover_image_ref}
@@ -48,6 +54,7 @@ export function RoomCard({
         className={`w-[92%] lg:w-[45%] bg-surface-raised border border-border-subtle shadow-raised p-8 md:p-12 z-10 -mt-16 lg:mt-0 ${
           isReversed ? "lg:-mr-[10%]" : "lg:-ml-[10%]"
         }`}
+        style={{ transform: "translateZ(40px)" }}
       >
         {/* Room Type Eyebrow */}
         <span className="block text-xs font-semibold tracking-[0.2em] text-brand-secondary uppercase mb-4">
@@ -120,6 +127,7 @@ export function RoomCard({
           </div>
         </div>
       </div>
-    </article>
+      </article>
+    </Tilt3D>
   );
 }
