@@ -58,7 +58,9 @@ export function TestimonialsCarousel({
           onScroll={(e) => {
             const container = e.currentTarget;
             const scrollLeft = container.scrollLeft;
-            const cardWidth = 320 + 24; // width + gap
+            // Measure the real card width so the math holds at every breakpoint
+            const firstCard = container.querySelector<HTMLElement>("[data-card]");
+            const cardWidth = (firstCard?.offsetWidth ?? 320) + 24;
             const newIndex = Math.round(scrollLeft / cardWidth);
             if (newIndex !== activeIndex) setActiveIndex(newIndex);
           }}
@@ -67,7 +69,7 @@ export function TestimonialsCarousel({
             <div
               key={t.slug}
               data-card
-              className="flex-shrink-0 w-[320px] snap-start"
+              className="flex-shrink-0 w-[78vw] sm:w-[320px] snap-start"
             >
               <TestimonialCard
                 quote={t.quote}
@@ -83,24 +85,29 @@ export function TestimonialsCarousel({
           ))}
         </div>
 
-        {/* Navigation dots */}
+        {/* Navigation dots — generous tap targets for touch */}
         <div
-          className="flex gap-2 justify-center mt-6"
-          role="tablist"
+          className="flex gap-1 justify-center mt-6"
+          role="group"
           aria-label="Testimonial navigation"
         >
           {items.map((_, index) => (
             <button
               key={index}
-              role="tab"
-              aria-selected={index === activeIndex}
-              aria-label={`Testimonial ${index + 1}`}
+              aria-label={`Go to testimonial ${index + 1}`}
+              aria-current={index === activeIndex}
               onClick={() => scrollToCard(index)}
-              className={cn(
-                "h-2 w-2 rounded-full transition-colors duration-[var(--motion-duration-base)]",
-                index === activeIndex ? "bg-brand-primary" : "bg-border-strong",
-              )}
-            />
+              className="flex h-9 w-9 items-center justify-center cursor-pointer"
+            >
+              <span
+                className={cn(
+                  "block h-2 w-2 rounded-full transition-colors duration-base",
+                  index === activeIndex
+                    ? "bg-brand-primary"
+                    : "bg-border-strong",
+                )}
+              />
+            </button>
           ))}
         </div>
       </div>

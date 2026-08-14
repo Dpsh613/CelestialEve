@@ -69,7 +69,7 @@ export default async function Page() {
       <AboutSection data={homeData.about_section} />
 
       {/* 3. Property / Story chapter */}
-      {storyChapter && (
+      {storyChapter?.body && (
         <StoryTeaser
           eyebrow="Our Story"
           heading={storyData?.page_subtitle || "From idea to reality"}

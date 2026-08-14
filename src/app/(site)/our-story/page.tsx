@@ -36,7 +36,7 @@ export default async function OurStoryPage() {
         <span className="text-eyebrow text-[13px] tracking-[0.1em] text-text-primary font-normal mb-4 block text-center">
           {story.page_eyebrow || story.page_title}
         </span>
-        <h1 className="font-display text-[46px] md:text-[42px] text-text-primary font-semibold text-center leading-[1.1]">
+        <h1 className="font-display text-[34px] md:text-[42px] text-text-primary font-semibold text-center leading-[1.1]">
           {story.page_subtitle}
         </h1>
       </div>

@@ -176,6 +176,9 @@
   }
   body {
     overscroll-behavior: none;
+    /* Guard against accidental horizontal overflow from carousels/marquees.
+       `clip` (not `hidden`) keeps position: sticky working. */
+    overflow-x: clip;
     @apply bg-surface-default text-text-primary font-body antialiased;
   }
 

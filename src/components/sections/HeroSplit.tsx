@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { Route } from "next";
 import { ArrowRight } from "lucide-react";
 import { HeroContent } from "@/types/index";
 import { Button } from "@/components/ui/button";
@@ -56,7 +57,7 @@ export function HeroSplit({ hero }: HeroSplitProps) {
           )}
 
           {hero.show_cta && (
-            <Link href={hero.cta_ref || "/contact"}>
+            <Link href={(hero.cta_ref || "/contact") as Route}>
               <Button
                 size="lg"
                 className="bg-surface-raised text-text-primary hover:bg-surface-inset rounded-none px-8 py-6 text-base group"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Route } from "next";
 import { ArrowRight } from "lucide-react";
 import { SectionReveal } from "@/components/animation/SectionReveal";
 
@@ -7,8 +8,8 @@ interface StoryTeaserProps {
   eyebrow: string;
   heading: string;
   excerpt: string;
-  imageRef: string;
-  imageAlt: string;
+  imageRef?: string;
+  imageAlt?: string;
   linkHref?: string;
   linkLabel?: string;
 }
@@ -33,13 +34,19 @@ export function StoryTeaser({
           {/* Image — wide, slightly elevated for editorial asymmetry */}
           <SectionReveal direction="right" className="lg:col-span-7">
             <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-inset">
-              <Image
-                src={imageRef}
-                alt={imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
+              {imageRef ? (
+                <Image
+                  src={imageRef}
+                  alt={imageAlt || "CelestialEve"}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-text-muted">
+                  <span className="text-body-base">Image unavailable</span>
+                </div>
+              )}
             </div>
           </SectionReveal>
 
@@ -57,7 +64,7 @@ export function StoryTeaser({
               </p>
 
               <Link
-                href={linkHref}
+                href={linkHref as Route}
                 className="group inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.15em] text-text-primary"
               >
                 <span className="border-b border-border-strong pb-1 transition-colors group-hover:border-accent-terracotta group-hover:text-accent-terracotta">

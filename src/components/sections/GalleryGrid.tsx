@@ -51,7 +51,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
           aria-selected={active === "all"}
           onClick={() => setActive("all")}
           className={cn(
-            "text-[12px] font-semibold uppercase tracking-[0.18em] pb-1 border-b transition-colors cursor-pointer",
+            "text-[12px] font-semibold uppercase tracking-[0.18em] py-2 border-b transition-colors cursor-pointer",
             active === "all"
               ? "text-text-primary border-accent-terracotta"
               : "text-text-secondary border-transparent hover:text-text-primary",
@@ -66,7 +66,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
             aria-selected={active === category}
             onClick={() => setActive(category)}
             className={cn(
-              "text-[12px] font-semibold uppercase tracking-[0.18em] pb-1 border-b transition-colors cursor-pointer",
+              "text-[12px] font-semibold uppercase tracking-[0.18em] py-2 border-b transition-colors cursor-pointer",
               active === category
                 ? "text-text-primary border-accent-terracotta"
                 : "text-text-secondary border-transparent hover:text-text-primary",

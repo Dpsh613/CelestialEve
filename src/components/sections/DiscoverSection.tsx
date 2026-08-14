@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Route } from "next";
 import { ArrowRight } from "lucide-react";
 import type { DiscoverSection as DiscoverSectionType } from "@/types/components";
 import { SectionReveal } from "../animation/SectionReveal";
@@ -90,7 +91,7 @@ export function DiscoverSection({ data }: DiscoverSectionProps) {
 
                     {item.cta && (
                       <Link
-                        href={item.cta.href}
+                        href={item.cta.href as Route}
                         className="group inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.15em] text-text-primary"
                       >
                         <span className="border-b border-border-strong pb-1 transition-colors group-hover:border-accent-terracotta group-hover:text-accent-terracotta">

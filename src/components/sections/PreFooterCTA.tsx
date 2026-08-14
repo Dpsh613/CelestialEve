@@ -24,7 +24,7 @@ export async function PreFooterCTA() {
             />
           </div>
 
-          <h2 className="font-display text-[42px] text-text-primary font-semibold text-center mt-4 mb-4">
+          <h2 className="font-display text-[32px] md:text-[42px] text-text-primary font-semibold text-center mt-4 mb-4">
             {data.heading}
           </h2>
 

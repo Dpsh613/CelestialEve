@@ -114,6 +114,7 @@ export interface StoryChapter {
   heading: string;
   date_label?: string;
   summary_text: string;
+  body?: string;
   image_ref?: string;
   image_alt?: string;
   image_position?: "left" | "right" | "below";
@@ -184,6 +185,8 @@ export interface ContactPageData {
 // business-events page
 
 export interface EventsPageData {
+  meta_title?: string;
+  meta_description?: string;
   hero_image_ref?: string;
   hero_mobile_ref?: string;
   hero_image_alt?: string;

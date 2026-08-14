@@ -116,6 +116,15 @@ Work page-by-page, homepage first (biggest emotional payoff).
 
 ## Phase 4 — Responsive & Mobile  *(a designed experience, not a squeezed desktop)*
 
+> **Status: ✅ Completed 2026-08-14** (build verification pending — tool outage).
+> Body `overflow-x: clip` guard added (keeps sticky working); no unguarded negative
+> margins or >100vw elements found. Type-scale fixes: PreFooterCTA heading now
+> 32→42px responsive; our-story h1 was backwards (46 mobile / 42 desktop) → 34/42.
+> Testimonials: cards 78vw on mobile (peek scroll), real card-width scroll math,
+> 36px dot tap targets + fixed aria. Gallery tabs got 8px vertical tap padding.
+> MobileNavOverlay verified (Escape, focus + scroll lock, reduced motion).
+> Pending: delete 3 leftover dead files + `npm run build`.
+
 **Tasks**
 1. Mobile navigation polish (MobileNavOverlay is already strong — verify on real devices).
 2. Kill any horizontal overflow from scroll-snap/carousel sections.
