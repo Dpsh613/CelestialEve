@@ -1,18 +1,20 @@
-import { getIcon } from "@/lib/icons";
-import { Sparkles } from "lucide-react";
-import type { FeatureGroup } from "@/types/components";
+import type { FeatureGroup, ValuesData } from "@/types/components";
 import { SectionReveal } from "../animation/SectionReveal";
 
 interface FeatureSectionProps {
   featureGroup?: FeatureGroup | null;
+  /** Values content, folded in as the band's closing strip. */
+  values?: ValuesData | null;
 }
 
 /**
- * Why CelestialEve — a typographic band, not a card grid.
- * Sticky heading column on the left, feature rows on the right,
- * stats and a quiet quote beneath.
+ * Why CelestialEve — the page's one full-bleed dark pause. A cinematic
+ * act break after five image-led sections: anchor column with the stats
+ * and the team's quiet promise on the left, the reasons as a numbered
+ * editorial list on the right, and the values as a closing strip.
+ * Deliberately image-free — the words carry this moment.
  */
-export function FeatureSection({ featureGroup }: FeatureSectionProps) {
+export function FeatureSection({ featureGroup, values }: FeatureSectionProps) {
   if (!featureGroup || !featureGroup.items || featureGroup.items.length === 0) {
     return null;
   }
@@ -23,107 +25,117 @@ export function FeatureSection({ featureGroup }: FeatureSectionProps) {
   const sortedStats = [...(featureGroup.stats || [])].sort(
     (a, b) => a.sort_order - b.sort_order,
   );
+  const sortedValues = values?.values
+    ? [...values.values].sort((a, b) => a.sort_order - b.sort_order)
+    : [];
 
   return (
-    <section className="bg-surface-tint section-padding overflow-hidden">
+    <section className="bg-surface-dark text-text-on-dark section-padding overflow-hidden">
       <div className="container-content">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-          {/* Heading column — still on desktop while features scroll */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
+          {/* Anchor column — heading, the numbers behind the promise,
+              and the team's own words. Stays in view on desktop. */}
           <SectionReveal className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32 max-w-sm">
-              {featureGroup.heading && (
-                <span className="text-eyebrow block mb-5">
-                  {featureGroup.heading}
-                </span>
+            <div className="lg:sticky lg:top-32 flex flex-col gap-10">
+              <div>
+                {featureGroup.heading && (
+                  <span className="text-eyebrow block mb-5">
+                    {featureGroup.heading}
+                  </span>
+                )}
+                {featureGroup.intro && (
+                  <h2 className="text-section-h2 text-text-on-dark">
+                    {featureGroup.intro}
+                  </h2>
+                )}
+              </div>
+
+              {sortedStats.length > 0 && (
+                <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-white/10 pt-10">
+                  {sortedStats.map((stat) => (
+                    <div key={stat.slug}>
+                      <p className="font-display text-section-h2 text-brand-secondary leading-none mb-2">
+                        {stat.value}
+                      </p>
+                      <p className="text-body-base text-text-on-dark/60">
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               )}
-              {featureGroup.intro && (
-                <h2 className="text-section-h2 text-text-primary mb-5">
-                  {featureGroup.intro}
-                </h2>
-              )}
-              {featureGroup.note && (
-                <p className="text-body-base text-text-secondary leading-relaxed">
-                  {featureGroup.note}
-                </p>
+
+              {featureGroup.quote && (
+                <blockquote className="border-l border-brand-secondary pl-5 max-w-xs">
+                  <p className="font-display italic text-body-large text-text-on-dark/80 leading-relaxed mb-3">
+                    &ldquo;{featureGroup.quote.quote}&rdquo;
+                  </p>
+                  <footer className="text-eyebrow">
+                    — {featureGroup.quote.author}
+                  </footer>
+                </blockquote>
               )}
             </div>
           </SectionReveal>
 
-          {/* Feature rows */}
+          {/* The reasons — a numbered editorial list, not a checklist */}
           <div className="lg:col-span-8">
-            <div className="flex flex-col">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
               {sortedItems.map((item, index) => {
-                const Icon = getIcon(item.icon_ref, Sparkles);
+                const number = String(index + 1).padStart(2, "0");
                 return (
-                  <SectionReveal key={item.slug} delay={index * 0.05}>
-                    <div
-                      className={`grid grid-cols-[auto_1fr] gap-5 md:gap-8 py-7 md:py-9 ${
-                        index !== 0 ? "border-t border-border-subtle" : ""
-                      }`}
-                    >
-                      <div className="pt-1">
-                        <Icon
-                          className="size-5 text-accent-terracotta"
-                          strokeWidth={1.5}
-                        />
-                      </div>
-                      <div>
-                        <h3 className="font-display text-[19px] md:text-[21px] font-medium text-text-primary mb-2">
-                          {item.label}
-                        </h3>
-                        {item.body && (
-                          <p className="text-body-base text-text-secondary leading-relaxed max-w-xl">
-                            {item.body}
-                          </p>
-                        )}
-                      </div>
+                  <SectionReveal key={item.slug} delay={(index % 2) * 0.05}>
+                    <div className="border-t border-white/10 py-7 md:py-8">
+                      <span
+                        className="text-eyebrow block mb-4"
+                        aria-hidden="true"
+                      >
+                        {number}
+                      </span>
+                      <h3 className="text-card-h3 text-text-on-dark mb-3">
+                        {item.label}
+                      </h3>
+                      {item.body && (
+                        <p className="text-body-base text-text-on-dark/70 leading-relaxed">
+                          {item.body}
+                        </p>
+                      )}
                     </div>
                   </SectionReveal>
                 );
               })}
             </div>
-
-            {/* Stats + quote */}
-            {(sortedStats.length > 0 || featureGroup.quote) && (
-              <SectionReveal>
-                <div className="border-t border-border-subtle mt-4 pt-10 md:pt-14 flex flex-col md:flex-row gap-10 md:gap-16 md:items-end">
-                  {sortedStats.length > 0 && (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-6 flex-1">
-                      {sortedStats.map((stat) => {
-                        const Icon = getIcon(stat.slug, Sparkles);
-                        return (
-                          <div key={stat.slug}>
-                            <Icon
-                              className="size-4 text-brand-secondary mb-3"
-                              strokeWidth={1.5}
-                            />
-                            <p className="font-display text-[26px] md:text-[30px] text-text-primary leading-none mb-2">
-                              {stat.value}
-                            </p>
-                            <p className="text-[13px] text-text-secondary leading-snug">
-                              {stat.label}
-                            </p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {featureGroup.quote && (
-                    <blockquote className="max-w-xs md:text-right border-l-2 border-brand-secondary pl-5 md:border-l-0 md:border-r-2 md:pl-0 md:pr-5">
-                      <p className="font-display italic text-[16px] md:text-[17px] text-text-primary leading-relaxed mb-2">
-                        &ldquo;{featureGroup.quote.quote}&rdquo;
-                      </p>
-                      <footer className="text-[11px] uppercase tracking-[0.15em] text-text-muted">
-                        — {featureGroup.quote.author}
-                      </footer>
-                    </blockquote>
-                  )}
-                </div>
-              </SectionReveal>
-            )}
           </div>
         </div>
+
+        {/* Values — the closing strip of the band */}
+        {sortedValues.length > 0 && (
+          <SectionReveal>
+            <div className="border-t border-white/10 mt-16 lg:mt-24 pt-12 lg:pt-16">
+              <span className="text-eyebrow block mb-10">
+                {values?.section_subheading || "Our values"}
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+                {sortedValues.map((value, index) => (
+                  <div key={value.slug}>
+                    <span
+                      className="font-display text-[15px] tracking-[0.2em] text-brand-secondary block mb-4"
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-[18px] text-text-on-dark mb-2">
+                      {value.label}
+                    </h3>
+                    <p className="text-body-base text-text-on-dark/60 leading-relaxed line-clamp-3">
+                      {value.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </SectionReveal>
+        )}
       </div>
     </section>
   );

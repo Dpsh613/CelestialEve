@@ -231,6 +231,13 @@
     @apply w-[92%] max-w-[1600px] mx-auto;
   }
 
+  /* Narrower editorial container — keeps chapter imagery at an
+     intentional scale on wide screens without touching the global
+     container used by the rest of the site. */
+  .container-editorial {
+    @apply w-[92%] max-w-[1360px] mx-auto;
+  }
+
   .reading-column {
     @apply max-w-[72ch] mx-auto;
   }
@@ -259,6 +266,11 @@
   }
   .text-body-large {
     @apply text-[16px] md:text-[17px] lg:text-[18px] leading-[1.7];
+  }
+  /* Lede — the display-serif opening paragraph of a text-led section.
+     Subordinate to an h2, above body copy. */
+  .text-lede {
+    @apply text-[18px] md:text-[20px] lg:text-[22px] font-display leading-[1.55];
   }
 
   @keyframes ken-burns {

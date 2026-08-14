@@ -37,14 +37,15 @@ export function TestimonialsCarousel({
   };
 
   return (
-    <section className="py-20 md:py-32 w-full bg-surface-default border-y border-border-subtle overflow-hidden">
-      <div className="container-content">
-        <SectionReveal className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-semibold text-text-primary">
+    <section className="section-padding w-full bg-surface-default border-y border-border-subtle overflow-hidden">
+      <div className="container-editorial">
+        <SectionReveal className="text-center max-w-[700px] mx-auto mb-12">
+          <span className="text-eyebrow block mb-5">Guest voices</span>
+          <h2 className="text-section-h2 text-text-primary">
             {data.section_heading}
           </h2>
           {data.section_subheading && (
-            <p className="text-lg text-text-secondary mt-2">
+            <p className="text-body-large text-text-secondary mt-4">
               {data.section_subheading}
             </p>
           )}

@@ -217,8 +217,11 @@ export function HeroSlideshow({ hero, arrival = false }: HeroSlideshowProps) {
                               src={image.image_ref}
                               alt={image.alt_text || "Hero image"}
                               fill
-                              priority={index === 0}
-                              loading={index === 0 ? undefined : "lazy"}
+                              /* Mobile keeps the sole `priority` (single LCP
+                                 preload); desktop loads eagerly without a
+                                 second preload link. */
+                              loading={index === 0 ? "eager" : "lazy"}
+                              fetchPriority={index === 0 ? "high" : "auto"}
                               className="object-cover object-center hidden md:block"
                               sizes="100vw"
                             />

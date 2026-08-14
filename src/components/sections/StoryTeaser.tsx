@@ -29,17 +29,17 @@ export function StoryTeaser({
 }: StoryTeaserProps) {
   return (
     <section className="bg-surface-default section-padding overflow-hidden">
-      <div className="container-content">
+      <div className="container-editorial">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Image — wide, slightly elevated for editorial asymmetry */}
           <SectionReveal direction="right" className="lg:col-span-7">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-surface-inset">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-surface-inset">
               {imageRef ? (
                 <Image
                   src={imageRef}
                   alt={imageAlt || "CelestialEve"}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
               ) : (
@@ -65,7 +65,7 @@ export function StoryTeaser({
 
               <Link
                 href={linkHref as Route}
-                className="group inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.15em] text-text-primary"
+                className="group inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.15em] text-text-primary"
               >
                 <span className="border-b border-border-strong pb-1 transition-colors group-hover:border-accent-terracotta group-hover:text-accent-terracotta">
                   {linkLabel}

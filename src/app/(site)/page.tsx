@@ -5,7 +5,6 @@ import { StoryTeaser } from "@/components/sections/StoryTeaser";
 import { DiscoverSection } from "@/components/sections/DiscoverSection";
 import { StayPreview } from "@/components/sections/StayPreview";
 import { FeatureSection } from "@/components/sections/FeatureSection";
-import { ValuesGrid } from "@/components/sections/ValuesGrid";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { SectionReveal } from "@/components/animation/SectionReveal";
@@ -85,8 +84,8 @@ export default async function Page() {
       {/* 5. Accommodation preview */}
       <StayPreview rooms={rooms} />
 
-      {/* 6. Why CelestialEve — typographic band */}
-      <FeatureSection featureGroup={featuresData} />
+      {/* 6. Why CelestialEve — the dark pause; values folded in */}
+      <FeatureSection featureGroup={featuresData} values={valuesData} />
 
       {/* 7. Guest voices */}
       {testimonialsData && activeTestimonials.length > 0 && (
@@ -96,12 +95,7 @@ export default async function Page() {
         />
       )}
 
-      {/* 8. Values strip */}
-      {valuesData && valuesData.values?.length > 0 ? (
-        <ValuesGrid data={valuesData} />
-      ) : null}
-
-      {/* 9. FAQ */}
+      {/* 8. FAQ */}
       <SectionReveal direction="up">
         <FAQSection />
       </SectionReveal>

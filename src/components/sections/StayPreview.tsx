@@ -26,7 +26,7 @@ export function StayPreview({ rooms }: StayPreviewProps) {
 
   return (
     <section className="bg-surface-default section-padding overflow-hidden">
-      <div className="container-content">
+      <div className="container-editorial">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Text column */}
           <SectionReveal className="lg:col-span-5 lg:order-1">
@@ -72,7 +72,7 @@ export function StayPreview({ rooms }: StayPreviewProps) {
                     src={first.cover_image_ref}
                     alt={first.cover_image_alt || first.name}
                     fill
-                    sizes="(max-width: 1024px) 60vw, 40vw"
+                    sizes="(max-width: 1024px) 60vw, 50vw"
                     className="object-cover"
                   />
                 )}
@@ -89,7 +89,7 @@ export function StayPreview({ rooms }: StayPreviewProps) {
                     src={second.cover_image_ref}
                     alt={second.cover_image_alt || second.name}
                     fill
-                    sizes="(max-width: 1024px) 40vw, 28vw"
+                    sizes="(max-width: 1024px) 40vw, 34vw"
                     className="object-cover"
                   />
                 )}

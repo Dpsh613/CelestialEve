@@ -5,25 +5,41 @@ interface AboutSectionProps {
   data?: HomePageData["about_section"];
 }
 
+/**
+ * Introduction — the feeling, in words. A text-led manifesto interlude
+ * after the hero: brass eyebrow, section-scale heading, one display-serif
+ * lede, then quiet body copy.
+ */
 export function AboutSection({ data }: AboutSectionProps) {
   if (!data || !data.show_section) return null;
 
   return (
-    <section className="py-24 md:py-[120px] bg-surface-tint">
+    <section className="section-padding bg-surface-tint">
       <div className="container-content">
-        <SectionReveal className="mx-auto max-w-[900px] flex flex-col items-center text-center">
-          <span className="text-[14px] font-semibold uppercase tracking-[0.15em] text-text-primary mb-12">
+        <SectionReveal className="mx-auto max-w-[820px] flex flex-col items-center text-center">
+          <span className="text-eyebrow block mb-6">
             {data.heading.eyebrow}
           </span>
 
-          <div className="space-y-8 md:space-y-10 text-[20px] md:text-[20px] lg:text-[30px] font-display font-semibold text-text-primary leading-[1.6]">
-            {data.heading.title && (
-              <h2 className="font-display">{data.heading.title}</h2>
-            )}
-            {data.body_paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </div>
+          {data.heading.title && (
+            <h2 className="text-section-h2 text-text-primary mb-8">
+              {data.heading.title}
+            </h2>
+          )}
+
+          {data.body_paragraphs.length > 0 && (
+            <p className="text-lede text-text-primary leading-[1.55] mb-6">
+              {data.body_paragraphs[0]}
+            </p>
+          )}
+
+          {data.body_paragraphs.length > 1 && (
+            <div className="space-y-6 text-body-large text-text-secondary">
+              {data.body_paragraphs.slice(1).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          )}
         </SectionReveal>
       </div>
     </section>

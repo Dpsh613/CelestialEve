@@ -24,12 +24,12 @@ export async function PreFooterCTA() {
             />
           </div>
 
-          <h2 className="font-display text-[32px] md:text-[42px] text-text-primary font-semibold text-center mt-4 mb-4">
+          <h2 className="text-section-h2 text-text-primary text-center mt-4 mb-4">
             {data.heading}
           </h2>
 
           {data.body && (
-            <p className="text-[16px] text-text-secondary text-center max-w-[500px] mx-auto mb-8">
+            <p className="text-body-large text-text-secondary text-center max-w-[500px] mx-auto mb-8">
               {data.body}
             </p>
           )}
@@ -37,7 +37,7 @@ export async function PreFooterCTA() {
           <CTAButton
             href={data.button_url || "/"}
             size="lg"
-            className="rounded-full px-8 tracking-[0.1em] uppercase text-[12px]"
+            className="px-8 tracking-[0.1em] uppercase text-[12px]"
             openInNewTab={data.open_in_new_tab}
           >
             {data.button_text}
