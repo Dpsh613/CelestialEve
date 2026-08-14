@@ -19,8 +19,8 @@ export async function buildMetadata({
   const siteConfig = await getSiteConfig();
   const identity = await getBusinessIdentity();
 
-  const businessName = identity?.business_name || "GROVEside";
-  const siteUrl = siteConfig?.url || "https://groveside.be";
+  const businessName = identity?.business_name || "CelestialEve";
+  const siteUrl = siteConfig?.url || "https://celestialeve.com";
   const canonicalUrl = `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 
   const finalImage = ogImage || siteConfig?.og_image_default_ref || "";
@@ -40,7 +40,7 @@ export async function buildMetadata({
       url: canonicalUrl,
       siteName: businessName,
       images: finalImage ? [{ url: finalImage, alt: title }] : [],
-      locale: siteConfig?.locale || "en-BE",
+      locale: siteConfig?.locale || "en-US",
     },
     twitter: {
       card: (siteConfig?.twitter_card_type as any) || "summary_large_image",

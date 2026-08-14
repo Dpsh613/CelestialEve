@@ -6,18 +6,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Colors */
-  --color-surface-default: #f0ede8;
-  --color-surface-alternate: #f0ede8;
-  --color-surface-dark: hsl(60, 33%, 4%);
+  /* Colors — warm, natural, earthy, cinematic.
+     Bone is the page ground (warm paper), white only for raised panels,
+     ink is warm near-black, brass and terracotta are the two accents:
+     brass decorates, terracotta invites interaction. */
+  --color-surface-default: #f0ede8; /* warm bone — the page itself */
+  --color-surface-raised: #ffffff; /* cards, panels, form fields */
+  --color-surface-tint: #f6f4f0; /* quieter off-white for alternating sections */
+  --color-surface-inset: #e8e4dc; /* deeper bone for image wells & placeholders */
+  --color-surface-dark: #171717; /* warm near-black for the dark band */
+  --color-surface-dark-soft: #262626; /* raised elements on the dark band */
   --color-text-primary: #111111;
-  --color-text-secondary: #666666;
-  --color-text-muted: #999999;
+  --color-text-secondary: #6e675f; /* warm gray, never cold */
+  --color-text-muted: #948d83;
   --color-text-on-dark: #ffffff;
   --color-text-on-primary: #ffffff;
   --color-brand-primary: #111111;
-  --color-brand-secondary: #c5a97a;
-  --color-brand-accent: #c8b99a;
+  --color-brand-primary-hover: #2a2a28;
+  --color-brand-secondary: #c5a97a; /* brass */
+  --color-brand-accent: #c8b99a; /* taupe */
+  --color-accent-terracotta: #c46d52; /* the warm interactive accent */
+  --color-accent-terracotta-deep: #a15740;
   --color-border-subtle: #e0ddd8;
   --color-border-strong: #2a2a28;
   --color-overlay-dark: rgba(17, 17, 16, 0.45);
@@ -44,20 +53,20 @@
   --shadow-raised: 0 8px 24px rgba(17, 17, 16, 0.12);
   --shadow-overlay: 0 24px 64px rgba(17, 17, 16, 0.24);
 
-  /* shadcn vars — wired to GROVEside design tokens */
+  /* shadcn vars — wired to CelestialEve design tokens */
   --background: var(--color-surface-default);
   --foreground: var(--color-text-primary);
-  --card: var(--color-surface-default);
+  --card: var(--color-surface-raised);
   --card-foreground: var(--color-text-primary);
-  --popover: var(--color-surface-default);
+  --popover: var(--color-surface-raised);
   --popover-foreground: var(--color-text-primary);
   --primary: var(--color-brand-primary);
   --primary-foreground: var(--color-text-on-dark);
-  --secondary: var(--color-surface-alternate);
+  --secondary: var(--color-surface-tint);
   --secondary-foreground: var(--color-text-primary);
-  --muted: var(--color-surface-alternate);
+  --muted: var(--color-surface-tint);
   --muted-foreground: var(--color-text-secondary);
-  --accent: var(--color-surface-alternate);
+  --accent: var(--color-surface-tint);
   --accent-foreground: var(--color-text-primary);
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
@@ -75,17 +84,25 @@
 
   /* Colors */
   --color-surface-default: var(--color-surface-default);
-  --color-surface-alt: var(--color-surface-alternate);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-tint: var(--color-surface-tint);
+  --color-surface-inset: var(--color-surface-inset);
   --color-surface-dark: var(--color-surface-dark);
+  --color-surface-dark-soft: var(--color-surface-dark-soft);
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
   --color-text-on-dark: var(--color-text-on-dark);
+  --color-text-on-primary: var(--color-text-on-primary);
   --color-brand-primary: var(--color-brand-primary);
+  --color-brand-primary-hover: var(--color-brand-primary-hover);
   --color-brand-secondary: var(--color-brand-secondary);
   --color-border-subtle: var(--color-border-subtle);
   --color-border-strong: var(--color-border-strong);
   --color-text-muted: var(--color-text-muted);
   --color-brand-accent: var(--color-brand-accent);
+  --color-accent-terracotta: var(--color-accent-terracotta);
+  --color-accent-terracotta-deep: var(--color-accent-terracotta-deep);
+  --color-overlay-dark: var(--color-overlay-dark);
 
   /* Fonts */
   --font-display: var(--font-display), Georgia, serif;
@@ -140,23 +157,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
@@ -166,18 +170,9 @@
   html {
     scroll-behavior: auto;
     overscroll-behavior: none;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  html::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-  body::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
+    /* Native scrollbars visible — hiding them hurts usability.
+       Warm-tinted to sit quietly on the bone background. */
+    scrollbar-color: var(--color-border-strong) var(--color-surface-inset);
   }
   body {
     overscroll-behavior: none;
@@ -195,7 +190,7 @@
 }
 
 @layer components {
-  .groveside-site-header {
+  .site-header {
     position: fixed;
     top: 0;
     left: 0;
@@ -208,7 +203,7 @@
     box-shadow: none;
   }
 
-  .groveside-site-header__inner {
+  .site-header__inner {
     position: relative;
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -218,7 +213,7 @@
   }
 
   @media (min-width: 1024px) {
-    .groveside-site-header__inner {
+    .site-header__inner {
       grid-template-columns: 1fr auto 1fr;
     }
   }
@@ -235,6 +230,12 @@
 
   .reading-column {
     @apply max-w-[72ch] mx-auto;
+  }
+
+  /* Eyebrow — the small uppercase label above headings.
+     Brass when decorating, ink when it must lead. */
+  .text-eyebrow {
+    @apply text-[11px] md:text-[12px] uppercase tracking-[0.2em] font-semibold text-brand-secondary;
   }
 
   /* Responsive Typography Utilities */

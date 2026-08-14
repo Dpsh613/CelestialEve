@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
-import { ContactPageData } from "@/types";
+import { getContactPageData, getBusinessContact } from "@/lib/data/loaders";
 
 // Import Upstash and Resend
 import { Redis } from "@upstash/redis";
@@ -31,6 +29,16 @@ const emailRateLimit = new Ratelimit({
 // Basic Security Limits
 const ALLOWED_FILE_TYPES = ["image/jpeg", "image/png", "application/pdf"]; // Prevents malicious scripts
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Escape user input before embedding it in the email HTML
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -69,11 +77,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Read dynamic form config
-    const dataPath = path.join(process.cwd(), "data", "pages", "contact.json");
-    const fileContent = await fs.readFile(dataPath, "utf-8");
-    const contactData = JSON.parse(fileContent) as ContactPageData;
-    const fields = contactData.form_config.fields;
+    // 3. Read dynamic form config via the shared loader
+    const contactData = await getContactPageData();
+    const fields = contactData.form_config?.fields ?? [];
 
     const errors: string[] = [];
     const extractedData: Record<string, string> = {}; // To store data for Resend
@@ -144,16 +150,39 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 6. Build the email content dynamically
+    // 6. Build the email content dynamically (user input is escaped)
     let emailHtml = `<h2>New Contact Form Submission</h2>`;
     for (const [label, value] of Object.entries(extractedData)) {
-      emailHtml += `<p><strong>${label}:</strong> ${value}</p>`;
+      const safeValue = escapeHtml(value).replace(/\r?\n/g, "<br>");
+      emailHtml += `<p><strong>${escapeHtml(label)}:</strong> ${safeValue}</p>`;
     }
 
-    // 7. Send the Email using Resend
+    // 7. Send the Email using Resend.
+    // Recipient/sender come from env; fallback to the business contact address
+    // from data. Set CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL in .env.local.
+    const businessContact = await getBusinessContact();
+    const toEmail =
+      process.env.CONTACT_TO_EMAIL || businessContact?.email || "";
+    const fromEmail =
+      process.env.CONTACT_FROM_EMAIL ||
+      "CelestialEve Website <onboarding@resend.dev>";
+
+    if (!toEmail) {
+      console.error(
+        "[Contact API] No recipient configured. Set CONTACT_TO_EMAIL or the business contact email in data.",
+      );
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Message could not be delivered. Please try again later.",
+        },
+        { status: 500 },
+      );
+    }
+
     await resend.emails.send({
-      from: "Hotel Website <onboarding@resend.dev>", // Change this to your verified domain later
-      to: "ds07bts@gmail.com", // Where you want to receive the inquiries
+      from: fromEmail,
+      to: toEmail,
       subject: `New Inquiry from ${extractedData["Name"] || "Website"}`,
       html: emailHtml,
       attachments: attachments.length > 0 ? attachments : undefined,

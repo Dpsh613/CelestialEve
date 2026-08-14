@@ -9,7 +9,6 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
-import { slugify } from "./utils";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "pages");
 
@@ -58,37 +57,6 @@ export const parseMarkdownFile = cache(
       console.error(`Failed to parse markdown file at ${filePath}`, error);
       return { content: "", frontmatter: {} };
     }
-  },
-);
-
-export const getStoryContent = cache(
-  async (): Promise<{ chapters: Record<string, string> }> => {
-    const filePath = path.join(CONTENT_DIR, "story.md");
-    const parsed = await parseMarkdownFile(filePath);
-
-    const html = parsed.content;
-    const chapters: Record<string, string> = {};
-
-    if (!html) return { chapters };
-
-    // Split by h2 boundaries
-    // Note: Since we need to get the H2 text to slugify and find chapter boundaries,
-    // we do a regex to extract segments.
-    const regex = /<h2[^>]*>(.*?)<\/h2>([\s\S]*?)(?=<h2|$)/g;
-    let match;
-
-    while ((match = regex.exec(html)) !== null) {
-      // text content of H2
-      const h2Text = (match[1] || "").replace(/<[^>]+>/g, "").trim();
-      const bodyContent = (match[2] || "").trim();
-
-      if (h2Text) {
-        const slug = slugify(h2Text);
-        chapters[slug] = bodyContent;
-      }
-    }
-
-    return { chapters };
   },
 );
 

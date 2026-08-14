@@ -5,19 +5,11 @@ import Link from "next/link";
 import {
   Check,
   Minus,
-  Wifi,
-  Snowflake,
-  MonitorPlay,
-  Coffee,
-  Refrigerator,
-  TreePine,
-  LayoutTemplate,
-  Bath,
-  Droplets,
   ArrowRight,
   Sparkles,
 } from "lucide-react";
 import { SectionReveal } from "@/components/animation/SectionReveal";
+import { getIcon } from "@/lib/icons";
 import { RoomData, Amenity } from "@/types/index"; // Ensure your interface is imported
 
 interface LivingExperienceData {
@@ -36,19 +28,6 @@ interface Props {
   data: LivingExperienceData;
   rooms: RoomData[];
 }
-
-// Map slugs from JSON to Lucide Icons
-const ICON_MAP: Record<string, React.ElementType> = {
-  wifi: Wifi,
-  "air-conditioning": Snowflake,
-  "smart-tv": MonitorPlay,
-  "coffee-machine": Coffee,
-  "mini-fridge": Refrigerator,
-  "garden-view": TreePine,
-  "private-terrace": LayoutTemplate,
-  "luxury-bathtub": Bath,
-  "premium-toiletries": Droplets,
-};
 
 export function LivingExperience({ data, rooms }: Props) {
   const mainImage = data.images?.[0];
@@ -71,28 +50,28 @@ export function LivingExperience({ data, rooms }: Props) {
   );
 
   return (
-    <section className="py-20 px-4 md:px-8 bg-[#f6f5ef]">
+    <section className="py-20 px-4 md:px-8 bg-surface-tint">
       <SectionReveal>
         <div className="max-w-5xl mx-auto">
           {/* Top Header for Amenities */}
           <div className="mb-8">
-            <span className="flex items-center text-xs font-semibold tracking-[0.2em] text-stone-500 uppercase mb-3">
-              <span className="w-6 h-[1px] bg-stone-400 mr-3"></span>
+            <span className="flex items-center text-xs font-semibold tracking-[0.2em] text-text-secondary uppercase mb-3">
+              <span className="w-6 h-[1px] bg-text-muted mr-3"></span>
               Room Amenities
             </span>
-            <h2 className="text-3xl md:text-4xl font-display text-stone-800 mb-2">
+            <h2 className="text-3xl md:text-4xl font-display text-text-primary mb-2">
               See What Each Room Offers
             </h2>
-            <p className="text-stone-500 text-sm">
+            <p className="text-text-secondary text-sm">
               A quick comparison to help you choose the stay that suits you
               best.
             </p>
           </div>
 
           {/* Main Card Container */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-stone-200 rounded-[2rem] overflow-hidden shadow-sm border border-stone-200">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-border-subtle rounded-[2rem] overflow-hidden shadow-subtle border border-border-subtle">
             {/* LEFT SIDE: Amenities Table */}
-            <div className="bg-[#fcfbf9] p-6 md:p-10 flex flex-col justify-between">
+            <div className="bg-surface-raised p-6 md:p-10 flex flex-col justify-between">
               <div>
                 {/* DYNAMIC Table Header (Room Types & Cover Images) */}
                 <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 mb-6 text-xs font-semibold tracking-wider text-stone-800 uppercase text-center items-end border-b border-stone-200 pb-4">
@@ -121,15 +100,15 @@ export function LivingExperience({ data, rooms }: Props) {
                 {/* DYNAMIC Table Rows */}
                 <div className="space-y-4">
                   {uniqueAmenities.map((amenity) => {
-                    const Icon = ICON_MAP[amenity.slug] || Sparkles; // Fallback icon
+                    const Icon = getIcon(amenity.slug, Sparkles);
 
                     return (
                       <div
                         key={amenity.slug}
-                        className="grid grid-cols-[1fr_auto_auto_auto] gap-4 items-center text-stone-600 border-b border-stone-100 pb-3 last:border-0"
+                        className="grid grid-cols-[1fr_auto_auto_auto] gap-4 items-center text-text-secondary border-b border-border-subtle/60 pb-3 last:border-0"
                       >
                         <div className="flex items-center gap-3 text-sm font-medium">
-                          <Icon size={18} className="text-stone-400" />
+                          <Icon size={18} className="text-text-muted" />
                           {amenity.title}
                         </div>
 
@@ -143,12 +122,12 @@ export function LivingExperience({ data, rooms }: Props) {
                           return (
                             <div
                               key={room.slug}
-                              className="w-16 md:w-20 flex justify-center text-stone-800"
+                              className="w-16 md:w-20 flex justify-center text-text-primary"
                             >
                               {isIncluded ? (
                                 <Check size={18} />
                               ) : (
-                                <Minus size={18} className="text-stone-300" />
+                                <Minus size={18} className="text-border-subtle" />
                               )}
                             </div>
                           );
@@ -161,7 +140,7 @@ export function LivingExperience({ data, rooms }: Props) {
             </div>
 
             {/* RIGHT SIDE: Living Experience (unchanged) */}
-            <div className="bg-[#fcfbf9] flex flex-col">
+            <div className="bg-surface-raised flex flex-col">
               <div className="relative h-64 md:h-80 lg:h-[45%] w-full">
                 {mainImage && (
                   <Image
@@ -176,20 +155,20 @@ export function LivingExperience({ data, rooms }: Props) {
 
               <div className="p-8 md:p-12 flex flex-col justify-between flex-1">
                 <div>
-                  <span className="text-xs font-semibold tracking-[0.15em] text-stone-500 uppercase">
+                  <span className="text-xs font-semibold tracking-[0.15em] text-text-secondary uppercase">
                     {data.eyebrow}
                   </span>
-                  <h3 className="text-3xl md:text-4xl font-display text-stone-800 mt-3 mb-6">
+                  <h3 className="text-3xl md:text-4xl font-display text-text-primary mt-3 mb-6">
                     {data.title}
                   </h3>
-                  <p className="text-stone-600 leading-relaxed text-sm md:text-base">
+                  <p className="text-text-secondary leading-relaxed text-sm md:text-base">
                     {data.description}
                   </p>
                 </div>
 
                 <div className="mt-8">
-                  <blockquote className="border-l-[3px] border-stone-800 pl-5 mb-8 py-1">
-                    <p className="text-lg md:text-xl font-display italic text-stone-700">
+                  <blockquote className="border-l-[3px] border-brand-primary pl-5 mb-8 py-1">
+                    <p className="text-lg md:text-xl font-display italic text-text-primary/80">
                       "{data.quote}"
                     </p>
                   </blockquote>

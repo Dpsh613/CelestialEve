@@ -2,9 +2,9 @@
   "banners": [
     {
       "slug": "spring-sale-2026",
-      "text": "Book your summer retreat before June and get 15% off all meeting spaces.",
-      "cta_text": "View Spaces",
-      "cta_url": "/meeting-spaces",
+      "text": "Book your summer retreat before June and get 15% off your stay.",
+      "cta_text": "Plan Your Stay",
+      "cta_url": "/stay",
       "type": "promotional",
       "position": "top",
       "dismissible": true,

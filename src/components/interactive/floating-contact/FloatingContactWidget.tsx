@@ -33,10 +33,10 @@ export function FloatingContactWidget({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.4, ease: premiumEasing }}
-            className="mb-4 w-[90vw] sm:w-[380px] h-[500px] max-h-[80vh] bg-[#FFFFFF] rounded-[12px] shadow-[0_24px_64px_rgba(17,17,16,0.24)] overflow-hidden flex flex-col border border-[#E0DDD8] origin-bottom-right"
+            className="mb-4 w-[90vw] sm:w-[380px] h-[500px] max-h-[80vh] bg-surface-raised rounded-[12px] shadow-overlay overflow-hidden flex flex-col border border-border-subtle origin-bottom-right"
           >
             {/* HEADER */}
-            <div className="bg-[#1A1A18] text-[#FFFFFF] p-5 shrink-0 relative z-10 flex flex-col justify-center min-h-[85px]">
+            <div className="bg-surface-dark text-text-on-dark p-5 shrink-0 relative z-10 flex flex-col justify-center min-h-[85px]">
               <AnimatePresence mode="wait">
                 {chatLogic.view !== "categories" && (
                   <motion.button
@@ -49,7 +49,7 @@ export function FloatingContactWidget({
                   >
                     <ArrowLeft
                       size={18}
-                      className="text-[#999999] group-hover:text-white transition-colors"
+                      className="text-text-muted group-hover:text-white transition-colors"
                     />
                   </motion.button>
                 )}
@@ -63,7 +63,7 @@ export function FloatingContactWidget({
                     ? "Hi there! 👋"
                     : chatLogic.activeGroup?.heading}
                 </h3>
-                <p className="text-[13px] text-[#999999] mt-1.5 leading-none">
+                <p className="text-[13px] text-text-muted mt-1.5 leading-none">
                   {chatLogic.view === "categories"
                     ? "How can we help you today?"
                     : "Select a question below"}
@@ -99,7 +99,7 @@ export function FloatingContactWidget({
       {/* 2. FLOATING TRIGGER BUTTON */}
       <button
         onClick={() => chatLogic.setIsOpen(!chatLogic.isOpen)}
-        className="flex items-center justify-center p-4 rounded-full shadow-[0_8px_24px_rgba(17,17,16,0.12)] transition-transform duration-300 hover:scale-105 active:scale-95 bg-[#1A1A18] text-[#FFFFFF] relative z-[101]"
+        className="flex items-center justify-center p-4 rounded-full shadow-raised transition-transform duration-300 hover:scale-105 active:scale-95 bg-surface-dark text-text-on-dark relative z-[101]"
       >
         <AnimatePresence mode="wait">
           <motion.div

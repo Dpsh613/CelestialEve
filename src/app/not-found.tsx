@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import {
   getSiteConfig,
   getBusinessIdentity,
-  getAllServices,
   getFeaturesConfig,
 } from "@/lib/data/loaders";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -17,7 +16,7 @@ import { NotFoundContent } from "@/components/sections/NotFoundContent";
 // this is rendered as a normal page in some contexts.
 export async function generateMetadata(): Promise<Metadata> {
   const identity = await getBusinessIdentity();
-  const businessName = identity?.business_name || "GROVEside";
+  const businessName = identity?.business_name || "CelestialEve";
 
   return {
     title: `Page Not Found — ${businessName}®`,
@@ -29,10 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NotFound() {
-  const [siteConfig, identity, servicesData, features] = await Promise.all([
+  const [siteConfig, identity, features] = await Promise.all([
     getSiteConfig(),
     getBusinessIdentity(),
-    getAllServices(),
     getFeaturesConfig(),
   ]);
 
@@ -40,14 +38,21 @@ export default async function NotFound() {
   const body =
     siteConfig.not_found?.body ||
     "The page you're looking for doesn't exist or has been moved.";
-  const services = servicesData?.services || [];
+
+  // Real routes only — the legacy services.json slugs have no pages
+  const quicklinks = [
+    { slug: "stay", nav_label: "Stay" },
+    { slug: "events", nav_label: "Events" },
+    { slug: "our-story", nav_label: "Our Story" },
+    { slug: "contact", nav_label: "Contact" },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col">
       <PreHeaderBar />
       <SiteHeader />
       <main className="flex-1 bg-surface-default">
-        <NotFoundContent heading={heading} body={body} services={services} />
+        <NotFoundContent heading={heading} body={body} quicklinks={quicklinks} />
       </main>
       <PreFooterCTA />
       {features?.newsletter_signup && <NewsletterSection />}

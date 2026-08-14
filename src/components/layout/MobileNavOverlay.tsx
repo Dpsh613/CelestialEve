@@ -181,7 +181,7 @@ export function MobileNavOverlay({
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="absolute top-4 right-4 md:top-6 md:right-6 pointer-events-auto bg-[#070707] shadow-2xl overflow-y-auto rounded-md border border-white/5"
+            className="absolute top-4 right-4 md:top-6 md:right-6 pointer-events-auto bg-surface-dark shadow-2xl overflow-y-auto rounded-md border border-white/5"
             style={{
               width: "min(540px, calc(100vw - 32px))",
               maxHeight: "calc(100vh - 48px)",
@@ -235,7 +235,7 @@ export function MobileNavOverlay({
                       </address>
                     </div>
 
-                    <div className="flex flex-col text-[#A3A3A3] text-[15px] leading-[1.8]">
+                    <div className="flex flex-col text-text-on-dark/60 text-[15px] leading-[1.8]">
                       {contact.email ? (
                         <a
                           className="hover:text-white transition-colors"

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { HeroContent } from "@/types";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Swiper as SwiperType } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
@@ -21,6 +22,8 @@ interface HeroSlideshowProps {
 export function HeroSlideshow({ hero }: HeroSlideshowProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const swiperRef = useRef<SwiperType | null>(null);
+  const progressRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const prefersReducedMotion = useReducedMotion();
   const images = hero.slideshow_images || [];
 
   if (!images.length) return null;
@@ -32,9 +35,7 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
   ) => {
     // progress goes from 1 to 0 (1 when starting, 0 when ending)
     // we want width from 0% to 100%
-    const currentProgressElement = document.getElementById(
-      `progress-${s.realIndex}`,
-    );
+    const currentProgressElement = progressRefs.current[s.realIndex];
     if (currentProgressElement) {
       currentProgressElement.style.width = `${(1 - progress) * 100}%`;
     }
@@ -44,7 +45,7 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
     <section
       role="region"
       aria-label="Featured images slideshow"
-      className="relative w-full h-[100svh] overflow-hidden bg-[#1A1A18]"
+      className="relative w-full h-[100svh] overflow-hidden bg-surface-dark"
     >
       {/* visible to screen readers only. basically saying slide 2 of 5 when slide changes. aria-live=polite - dont interrupt user, read update when appropriate */}
       <div className="sr-only" aria-live="polite">
@@ -52,7 +53,7 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
       </div>
 
       <Swiper
-        modules={[Autoplay, EffectFade]}
+        modules={prefersReducedMotion ? [EffectFade] : [Autoplay, EffectFade]}
         effect="fade"
         speed={1200}
         fadeEffect={{ crossFade: true }}
@@ -60,18 +61,21 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
         watchSlidesProgress={true}
         resistanceRatio={0.65}
         loop={images.length > 1}
-        autoplay={{
-          delay: 5000,
-          disableOnInteraction: false,
-        }}
+        autoplay={
+          prefersReducedMotion
+            ? false
+            : {
+                delay: 5000,
+                disableOnInteraction: false,
+              }
+        }
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
         onSlideChange={(swiper) => {
           setCurrentIndex(swiper.realIndex);
           // Reset all progress bars to prevent graphical glitches
-          images.forEach((_, i) => {
-            const el = document.getElementById(`progress-${i}`);
+          progressRefs.current.forEach((el, i) => {
             if (el && i !== swiper.realIndex) el.style.width = "0%";
           });
         }}
@@ -88,7 +92,9 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
                 <div
                   className={cn(
                     "absolute inset-0 w-full h-full transition-transform origin-center",
-                    isActive || isPrev ? "animate-ken-burns" : "",
+                    !prefersReducedMotion && (isActive || isPrev)
+                      ? "animate-ken-burns"
+                      : "",
                   )}
                   style={
                     { "--ken-burns-duration": "10000ms" } as React.CSSProperties
@@ -132,35 +138,16 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
           </SwiperSlide>
         ))}
       </Swiper>
-      {/* Premium Overlay */}
-      <div className="absolute inset-x-0 top-0 h-48 z-20 pointer-events-none bg-gradient-to-b from-black/40 to-transparent" />
 
-      <div className="absolute inset-0 z-20 pointer-events-none">
-        <div className="absolute inset-0 bg-black/5" />
+      {/* Single legibility scrim — keeps the text readable without layering effects */}
+      <div className="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-overlay-dark via-black/10 to-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.15) 100%)",
-          }}
-        />
-      </div>
       {/* Text Block */}
       <div className="absolute z-30 bottom-[48px] left-0 right-0 pl-6 md:pl-[60px] pr-6 pointer-events-none">
         <div className="max-w-[500px]">
           {hero.eyebrow_text && (
             <div className="text-[16px] tracking-[0.15em] text-white/90 mb-2 uppercase font-semibold">
-              {hero.eyebrow_text.split("SIDE").map((part, i, arr) => (
-                <span key={i}>
-                  {part}
-                  {i < arr.length - 1 && (
-                    <em className="font-display italic tracking-normal">Eve</em>
-                  )}
-                </span>
-              ))}
+              {hero.eyebrow_text}
             </div>
           )}
 
@@ -194,7 +181,9 @@ export function HeroSlideshow({ hero }: HeroSlideshowProps) {
               >
                 <div className="relative h-[2px] w-12 bg-white/20 overflow-hidden">
                   <div
-                    id={`progress-${index}`}
+                    ref={(el) => {
+                      progressRefs.current[index] = el;
+                    }}
                     className={cn(
                       "absolute top-0 left-0 h-full bg-white",
                       !isActive && "w-0 transition-none",

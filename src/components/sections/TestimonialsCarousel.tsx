@@ -37,7 +37,7 @@ export function TestimonialsCarousel({
   };
 
   return (
-    <section className="py-20 md:py-32 w-full bg-surface-alternate border-y border-border-subtle overflow-hidden">
+    <section className="py-20 md:py-32 w-full bg-surface-default border-y border-border-subtle overflow-hidden">
       <div className="container-content">
         <SectionReveal className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-display font-semibold text-text-primary">

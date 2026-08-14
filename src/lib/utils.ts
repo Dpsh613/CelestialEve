@@ -12,7 +12,7 @@ export function cn(...inputs: ClassValue[]) {
 export function formatCurrency(
   amount: number,
   currency: string,
-  locale: string = "en-BE",
+  locale: string = "en-US",
 ): string {
   if (amount === 0) return "—";
   return new Intl.NumberFormat(locale, {
@@ -34,7 +34,7 @@ export function formatCurrencyRange(
 
 export function formatDate(
   isoString: string,
-  format: string = "DD/MM/YYYY",
+  format: string = "MM/DD/YYYY",
 ): string {
   const date = new Date(isoString);
   if (isNaN(date.getTime())) return isoString;

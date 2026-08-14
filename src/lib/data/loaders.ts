@@ -4,18 +4,14 @@ import path from "path"; // built in which reads/creates path thats better than 
 import {
   BusinessIdentity,
   BusinessContact,
-  BusinessHours,
   SocialPlatform,
-  TeamMember,
   HomePageData,
   HeroContent,
   FeatureGroup,
-  OnePriceConcept,
   EventsPageData,
   StayPageData,
   SpaceData,
   RoomData,
-  ServiceData,
   ValuesData,
   Testimonial,
   TestimonialsData,
@@ -28,7 +24,6 @@ import {
   CookiesData,
   PrivacyData,
   StoryPageData,
-  PracticalInfoBlock,
   ContactPageData,
   FAQData,
   DiscoverSection,
@@ -72,13 +67,6 @@ export const getBusinessContact = cache(async (): Promise<BusinessContact> => {
   );
 });
 
-export const getBusinessHours = cache(async (): Promise<BusinessHours> => {
-  return readJson<BusinessHours>(
-    path.join(DATA_DIR, "business", "hours.json"),
-    {} as BusinessHours,
-  );
-});
-
 export const getSocialPlatforms = cache(
   async (): Promise<{ platforms: SocialPlatform[] }> => {
     return readJson<{ platforms: SocialPlatform[] }>(
@@ -87,13 +75,6 @@ export const getSocialPlatforms = cache(
     );
   },
 );
-
-export const getTeam = cache(async (): Promise<{ members: TeamMember[] }> => {
-  return readJson<{ members: TeamMember[] }>(
-    path.join(DATA_DIR, "business", "team.json"),
-    { members: [] },
-  );
-});
 
 // Page loaders
 // 1. about section
@@ -118,36 +99,6 @@ export const getEventsPageData = cache(async (): Promise<EventsPageData> => {
     {} as EventsPageData,
   );
 });
-
-// 2. services
-
-export const getAllServices = cache(
-  async (): Promise<{ services: ServiceData[] }> => {
-    return readJson<{ services: ServiceData[] }>(
-      path.join(DATA_DIR, "pages", "services.json"),
-      { services: [] },
-    );
-  },
-);
-
-export const getServiceBySlug = cache(
-  async (slug: string): Promise<ServiceData | null> => {
-    const data = await getAllServices();
-    if (!data || !data.services) return null;
-    return data.services.find((s) => s.slug === slug) || null;
-  },
-);
-
-export const getOnePriceConcept = cache(
-  async (slug: string): Promise<OnePriceConcept | null> => {
-    const data = await readJson<{ one_price_concepts?: OnePriceConcept[] }>(
-      path.join(DATA_DIR, "pages", "services.json"),
-      { one_price_concepts: [] },
-    );
-    if (!data || !data.one_price_concepts) return null;
-    return data.one_price_concepts.find((c) => c.service_slug === slug) || null;
-  },
-);
 
 // space
 export const getAllSpaces = cache(
@@ -190,23 +141,6 @@ export const getStoryPageData = cache(async (): Promise<StoryPageData> => {
     {} as StoryPageData,
   );
 });
-
-// practical page
-export const getPracticalPageData = cache(
-  async (): Promise<{
-    page_title: string;
-    page_subtitle?: string;
-    meta_title: string;
-    meta_description: string;
-    hero_cta_ref?: string;
-    info_blocks: PracticalInfoBlock[];
-    services_quicklinks?: { heading: string; intro?: string };
-  }> => {
-    return readJson<any>(path.join(DATA_DIR, "pages", "practical.json"), {
-      info_blocks: [],
-    });
-  },
-);
 
 // contact page
 export const getContactPageData = cache(async (): Promise<ContactPageData> => {
@@ -300,14 +234,6 @@ export const getTestimonialsData = cache(
       testimonials: [],
     } as unknown as TestimonialsData & { testimonials: Testimonial[] });
     return data || null;
-  },
-);
-
-export const getFeaturedTestimonials = cache(
-  async (): Promise<Testimonial[]> => {
-    const data = await getAllTestimonials();
-    if (!data || !data.testimonials) return [];
-    return data.testimonials.filter((t) => t.featured && t.show);
   },
 );
 

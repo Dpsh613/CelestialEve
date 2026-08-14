@@ -1,21 +1,10 @@
 import { MetadataRoute } from "next";
-import { getSiteConfig, getAllServices } from "@/lib/data/loaders";
+import { getSiteConfig } from "@/lib/data/loaders";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteConfig = await getSiteConfig();
-  const servicesData = await getAllServices();
-  const siteUrl = siteConfig?.url || "https://groveside.be";
+  const siteUrl = siteConfig?.url || "https://celestialeve.com";
   const now = new Date();
-
-  const services =
-    servicesData?.services
-      .filter((s) => s.status === "published")
-      .map((s) => ({
-        url: `${siteUrl}/${s.slug}`,
-        lastModified: now,
-        changeFrequency: "monthly" as const,
-        priority: 0.9,
-      })) || [];
 
   return [
     {
@@ -24,7 +13,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1.0,
     },
-    ...services,
+    {
+      url: `${siteUrl}/stay`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/events`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     {
       url: `${siteUrl}/our-story`,
       lastModified: now,
@@ -32,10 +32,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: `${siteUrl}/practical-info`,
+      url: `${siteUrl}/gallery`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.6,
     },
     {
       url: `${siteUrl}/contact`,

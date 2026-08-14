@@ -1,13 +1,13 @@
 {
   "section_heading": "What Our Guests Say",
-  "section_subheading": "Authentic experiences from people who've stayed, worked, and connected here.",
+  "section_subheading": "Authentic experiences from people who've stayed, celebrated, and reconnected here.",
   "layout_variant": "cards",
   "testimonials": [
     {
       "slug": "sophie-v",
-      "quote": "CelestialEve is unlike any place we've used for a team offsite. The space feels alive, unhurried, and genuinely creative. We left with more ideas than we could handle.",
+      "quote": "CelestialEve is unlike any place we've stayed. The property feels alive, unhurried, and genuinely welcoming. We left with more memories than we could count.",
       "author_name": "Sophie Vandermeersch",
-      "author_title": "Head of People, Volta",
+      "author_title": "Family getaway, 3 nights",
       "author_image_ref": null,
       "author_image_alt": "",
       "rating": 5,
@@ -19,9 +19,9 @@
     },
     {
       "slug": "thomas-l",
-      "quote": "Stayed two nights in the Coppice Room while finalising a proposal. Fast Wi-Fi, absolute quiet, excellent coffee. Came back three weeks later with a colleague.",
+      "quote": "Stayed two nights while exploring the area. Comfortable room, absolute quiet, excellent breakfast. Came back three weeks later with my partner.",
       "author_name": "Thomas Leclercq",
-      "author_title": "Independent Consultant",
+      "author_title": "Weekend escape",
       "author_image_ref": null,
       "author_image_alt": "",
       "rating": 5,
@@ -33,29 +33,15 @@
     },
     {
       "slug": "anna-k",
-      "quote": "We hosted our annual strategy day in Bowie's Boardroom. The catering was perfectly timed, the room layout exactly as requested, and our team left energised.",
+      "quote": "We hosted our annual family reunion at CelestialEve. The catering was perfectly timed, the spaces set up exactly as we asked, and everyone left already planning the next one.",
       "author_name": "Anna Kessler",
-      "author_title": "Marketing Director, Kessler Partners",
-      "author_image_ref": null,
-      "author_image_alt": "",
-      "rating": 5,
-      "source_platform": "X.com",
-      "source_url": null,
-      "date": "2025-02-20",
-      "featured": true,
-      "show": true
-    },
-    {
-      "slug": "cathie-v",
-      "quote": "CelestialEve is unlike any place we've used for a team offsite. The space feels alive, unhurried, and genuinely creative. We left with more ideas than we could handle.",
-      "author_name": "Sophie Vandermeersch",
-      "author_title": "Head of People, Volta",
+      "author_title": "Family reunion, 40 guests",
       "author_image_ref": null,
       "author_image_alt": "",
       "rating": 5,
       "source_platform": "Google",
       "source_url": null,
-      "date": "2025-03-14",
+      "date": "2025-02-20",
       "featured": true,
       "show": true
     }

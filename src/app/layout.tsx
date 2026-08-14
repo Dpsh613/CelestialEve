@@ -13,7 +13,6 @@ import { AnnouncementBanner } from "@/components/interactive/AnnouncementBanner"
 import { CookieConsent } from "@/components/interactive/CookieConsent";
 import { MotionProvider } from "@/components/animation/MotionProvider";
 import { SmoothScrollProvider } from "@/components/animation/SmoothScrollProvider";
-import { FloatingScrollbar } from "@/components/interactive/FloatingScrollbar";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -26,8 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = await getSiteConfig();
   const identity = await getBusinessIdentity();
 
-  const businessName = identity?.business_name || "GROVEside";
-  const tagline = identity?.brand_tagline || "Where work meets comfort";
+  const businessName = identity?.business_name || "CelestialEve";
+  const tagline = identity?.brand_tagline || "Where Every Stay Feels Like Home";
   const description = identity?.brand_description_short || "";
 
   return {
@@ -39,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       siteName: businessName,
-      locale: siteConfig?.locale || "en-BE",
+      locale: siteConfig?.locale || "en-US",
       images: siteConfig?.og_image_default_ref
         ? [siteConfig.og_image_default_ref]
         : [],
@@ -73,8 +72,8 @@ export default async function RootLayout({
   const activeBanner =
     features?.announcement_banner && banners.length > 0 ? banners[0] : null;
 
-  const businessName = identity?.business_name || "GROVEside";
-  const siteUrl = siteConfig?.url || "https://groveside.be";
+  const businessName = identity?.business_name || "CelestialEve";
+  const siteUrl = siteConfig?.url || "https://celestialeve.com";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -113,7 +112,6 @@ export default async function RootLayout({
           <SkipToContent />
           {activeBanner && <AnnouncementBanner banner={activeBanner} />}
           <MotionProvider>{children}</MotionProvider>
-          <FloatingScrollbar />
           {features?.cookie_consent && cookiesData && (
             <CookieConsent data={cookiesData} />
           )}

@@ -27,8 +27,7 @@ export function SectionWrapper({
 
   const bgClasses = {
     default: "bg-surface-default text-text-primary",
-    alternate:
-      "bg-surface-alternate text-text-primary border-y border-border-subtle",
+    alternate: "bg-surface-tint text-text-primary border-y border-border-subtle",
     dark: "bg-surface-dark text-text-on-dark",
   };
 

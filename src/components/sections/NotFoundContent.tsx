@@ -4,19 +4,23 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { CTAButton } from "@/components/common/CTAButton";
 import Link from "next/link";
-import { ServiceData } from "@/types";
 import type { Route } from "next";
+
+export interface NotFoundQuicklink {
+  slug: string;
+  nav_label: string;
+}
 
 interface NotFoundContentProps {
   heading: string;
   body: string;
-  services: ServiceData[];
+  quicklinks?: NotFoundQuicklink[];
 }
 
 export function NotFoundContent({
   heading,
   body,
-  services,
+  quicklinks = [],
 }: NotFoundContentProps) {
   const h1Ref = useRef<HTMLHeadingElement>(null);
 
@@ -58,13 +62,13 @@ export function NotFoundContent({
           </CTAButton>
         </div>
 
-        {services.length > 0 && (
+        {quicklinks.length > 0 && (
           <div className="mt-12 pt-8 border-t border-border-subtle w-full max-w-md mx-auto">
             <p className="text-body-base text-text-secondary mt-6">
               Or explore:
             </p>
             <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-body-base text-text-secondary">
-              {services.slice(0, 4).map((service, index) => (
+              {quicklinks.slice(0, 4).map((service, index) => (
                 <span key={service.slug} className="flex items-center">
                   <Link
                     href={`/${service.slug}` as Route}
@@ -72,7 +76,7 @@ export function NotFoundContent({
                   >
                     {service.nav_label}
                   </Link>
-                  {index < Math.min(services.length, 4) - 1 && (
+                  {index < Math.min(quicklinks.length, 4) - 1 && (
                     <span className="ml-4 select-none" aria-hidden="true">
                       ·
                     </span>

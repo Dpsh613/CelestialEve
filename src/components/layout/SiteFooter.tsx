@@ -43,13 +43,17 @@ export async function SiteFooter() {
               {identity.legal_entity_name}
             </p>
 
-            <p className="text-[18px] lg:text-[14px] leading-[1.8] text-white/85">
-              {contact.address_line_1 || "123 Demo Street, 9999 Demoville"}
-            </p>
+            {contact.address_line_1 && (
+              <p className="text-[18px] lg:text-[14px] leading-[1.8] text-white/85">
+                {contact.address_line_1}
+              </p>
+            )}
 
-            <p className="text-[18px] lg:text-[14px] leading-[1.8] text-white/85 mb-6">
-              VAT: {identity.vat_number}
-            </p>
+            {identity.vat_number && (
+              <p className="text-[18px] lg:text-[14px] leading-[1.8] text-white/85 mb-6">
+                VAT: {identity.vat_number}
+              </p>
+            )}
 
             <a
               href={`mailto:${contact.email}`}

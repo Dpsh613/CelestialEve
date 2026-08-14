@@ -97,7 +97,7 @@
       "pricing": {
         "single": 265,
         "double": 330,
-        "currency": "USD",
+        "currency": "$",
         "from_text": true
       },
       "description_short": "A spacious and refined room with more comfort and space, ideal for longer stays.",
@@ -181,7 +181,7 @@
       "pricing": {
         "single": 320,
         "double": 385,
-        "currency": "USD",
+        "currency": "$",
         "from_text": true
       },
       "description_short": "Our most premium room, featuring a private terrace or bathtub.",

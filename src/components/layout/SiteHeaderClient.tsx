@@ -8,6 +8,7 @@ import type { Route } from "next";
 import { NavItem, BusinessContact, SocialPlatform } from "@/types";
 import { cn } from "@/lib/utils";
 import { MobileNavOverlay } from "./MobileNavOverlay";
+import { smoothScrollTo } from "@/components/animation/SmoothScrollProvider";
 import { TreePalm } from "lucide-react";
 
 interface SiteHeaderClientProps {
@@ -47,7 +48,7 @@ export function SiteHeaderClient({
   showSocialInMenu,
 }: SiteHeaderClientProps) {
   const pathname = usePathname();
-  const isLightHeader = pathname === "/" || pathname === "/business-events";
+  const isLightHeader = pathname === "/" || pathname === "/events";
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -72,22 +73,22 @@ export function SiteHeaderClient({
     : "Open navigation menu";
 
   // --- DRY Extractions ---
-  const textColorClass = isLightHeader ? "text-white" : "text-[#111]";
+  const textColorClass = isLightHeader ? "text-text-on-dark" : "text-text-primary";
   const transitionClass = "transition-all duration-700 ease-out";
   const homeLinkProps = {
     href: "/" as Route,
     onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (pathname === "/") {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        smoothScrollTo(0);
       }
     },
   };
 
   return (
     <>
-      <header role="banner" className="groveside-site-header">
-        <div className="groveside-site-header__inner">
+      <header role="banner" className="site-header">
+        <div className="site-header__inner">
           {/* Left Element (Tagline only) */}
           <div className="relative z-10 flex items-center h-12 w-full">
             <Link
@@ -139,7 +140,7 @@ export function SiteHeaderClient({
               <span
                 className={cn(
                   "text-[26px] md:text-[34px] tracking-wide italic font-semibold font-display",
-                  isLightHeader ? "text-white" : "text-[#111]",
+                  isLightHeader ? "text-text-on-dark" : "text-text-primary",
                 )}
               >
                 CelestialEve
@@ -159,12 +160,12 @@ export function SiteHeaderClient({
               transitionClass,
               isMenuOpen ? "opacity-0 pointer-events-none" : "hover:opacity-70",
               isScrolled
-                ? "bg-black text-white rounded-xl px-[18px] h-10 focus-visible:outline-black"
+                ? "bg-black text-white rounded-xl px-[18px] h-10 focus-visible:outline-brand-primary"
                 : cn(
                     "h-10 px-0 rounded-none bg-transparent",
                     isLightHeader
-                      ? "text-white focus-visible:outline-white"
-                      : "text-[#111] focus-visible:outline-black",
+                      ? "text-text-on-dark focus-visible:outline-white"
+                      : "text-text-primary focus-visible:outline-brand-primary",
                   ),
             )}
           >

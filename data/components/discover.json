@@ -48,10 +48,6 @@
             "alt": "Outdoor activities at CelestialEve"
           },
           "iconRef": "tree",
-          "cta": {
-            "label": "Explore Experiences",
-            "href": "/experiences"
-          },
           "featured": true,
           "badge": "Guest Favourite",
           "sortOrder": 3
@@ -65,10 +61,6 @@
             "alt": "Restaurant dining at CelestialEve"
           },
           "iconRef": "restaurant",
-          "cta": {
-            "label": "Explore Dining",
-            "href": "/dining"
-          },
           "sortOrder": 4
         },
         {
@@ -80,10 +72,6 @@
             "alt": "Amenities and lounge area"
           },
           "iconRef": "sparkles",
-          "cta": {
-            "label": "Discover Amenities",
-            "href": "/amenities"
-          },
           "sortOrder": 5
         },
         {

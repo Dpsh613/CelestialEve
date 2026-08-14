@@ -1,16 +1,18 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { getEventsPageData, getBusinessIdentity } from "@/lib/data/loaders";
 import { buildMetadata } from "@/lib/seo";
 import { SectionReveal } from "@/components/animation/SectionReveal";
-import type { Route } from "next";
+import { CTAButton } from "@/components/common/CTAButton";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const eventsData = await getEventsPageData();
+
   return buildMetadata({
-    title: "Business Events",
+    title: eventsData?.meta_title || "Events & Celebrations",
     description:
-      "Host your next corporate event in a private, nature-infused setting at CelestialEve. Tailored event packages for teams, workshops, and corporate gatherings.",
+      eventsData?.meta_description ||
+      "Celebrate weddings, family gatherings and corporate events at CelestialEve — beautiful spaces, tailored packages and warm hospitality.",
     path: "/events",
   });
 }
@@ -27,7 +29,7 @@ export default async function EventsPage() {
     <main className="flex flex-col bg-surface-default">
       {/* Hero Section */}
       {eventsData.hero_image_ref && (
-        <section className="relative w-full h-[70vh] min-h-[480px] overflow-hidden bg-[#1A1A18]">
+        <section className="relative w-full h-[70vh] min-h-[480px] overflow-hidden bg-surface-dark">
           <Image
             src={
               eventsData.hero_mobile_ref
@@ -87,7 +89,7 @@ export default async function EventsPage() {
 
       {/* Event Types Ticker */}
       {eventsData.event_types && eventsData.event_types.length > 0 && (
-        <section className="py-8 bg-[#111] overflow-hidden">
+        <section className="py-8 bg-surface-dark overflow-hidden">
           <div className="flex gap-8 animate-marquee whitespace-nowrap">
             {[...eventsData.event_types, ...eventsData.event_types].map(
               (type, idx) => (
@@ -126,7 +128,7 @@ export default async function EventsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 {eventsData.versatile_setup_items.map((item, idx) => (
                   <SectionReveal key={idx} delay={idx * 0.08}>
-                    <div className="group relative overflow-hidden rounded-sm aspect-[4/3] bg-[#e8e4df]">
+                    <div className="group relative overflow-hidden rounded-sm aspect-[4/3] bg-surface-inset">
                       <Image
                         src={item.image_ref}
                         alt={item.alt_text}
@@ -165,12 +167,12 @@ export default async function EventsPage() {
                       {eventsData.tailored_body}
                     </p>
                   )}
-                  <Link
-                    href={"/contact" as Route}
-                    className="inline-block mt-4 px-6 py-3 bg-[#111] text-white text-sm font-semibold tracking-[0.08em] uppercase hover:bg-[#333] transition-colors"
+                  <CTAButton
+                    href="/contact"
+                    className="mt-4 px-6 py-3 text-sm font-semibold tracking-[0.08em] uppercase"
                   >
                     Get in touch
-                  </Link>
+                  </CTAButton>
                 </div>
               </SectionReveal>
               {eventsData.tailored_image_ref && (
@@ -195,7 +197,7 @@ export default async function EventsPage() {
 
       {/* Pricing Section */}
       {eventsData.pricing && (
-        <section className="section-padding bg-surface-alt">
+        <section className="section-padding bg-surface-tint">
           <div className="container-content max-w-3xl mx-auto text-center">
             <SectionReveal>
               <h2 className="text-4xl md:text-5xl font-display text-text-primary mb-6">
@@ -207,12 +209,13 @@ export default async function EventsPage() {
               <p className="text-sm text-text-muted italic">
                 {eventsData.pricing.catering_note}
               </p>
-              <Link
-                href={"/contact" as Route}
-                className="inline-block mt-8 px-8 py-4 bg-[#111] text-white text-sm font-semibold tracking-[0.1em] uppercase hover:bg-[#333] transition-colors"
+              <CTAButton
+                href="/contact"
+                size="lg"
+                className="mt-8 tracking-[0.1em] uppercase"
               >
                 Request a Proposal
-              </Link>
+              </CTAButton>
             </SectionReveal>
           </div>
         </section>
@@ -230,7 +233,7 @@ export default async function EventsPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
               {eventsData.gallery_images.map((img, idx) => (
                 <SectionReveal key={idx} delay={idx * 0.04}>
-                  <div className="relative aspect-square overflow-hidden bg-[#e8e4df] group">
+                  <div className="relative aspect-square overflow-hidden bg-surface-inset group">
                     <Image
                       src={img.image_ref}
                       alt={img.alt_text}

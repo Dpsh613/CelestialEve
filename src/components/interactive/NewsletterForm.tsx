@@ -52,7 +52,7 @@ export function NewsletterForm({ data }: NewsletterFormProps) {
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-[700px] mx-auto mt-8">
       <div className="flex flex-col">
-        <div className="flex bg-[#262626] rounded-full overflow-hidden">
+        <div className="flex bg-surface-dark-soft rounded-full overflow-hidden">
           <input
             type="email"
             value={email}

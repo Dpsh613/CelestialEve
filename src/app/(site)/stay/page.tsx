@@ -4,18 +4,21 @@ import { HeroSplit } from "@/components/sections/HeroSplit";
 import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
 import { RoomsSection } from "@/components/sections/RoomsSection";
 import { SectionReveal } from "@/components/animation/SectionReveal";
-// IMPORT YOUR NEW COMPONENT
 import { LivingExperience } from "@/components/sections/LivingExperience";
+import { SpacesSection } from "@/components/sections/SpacesSection";
+import { AvailabilityCTA } from "@/components/sections/AvailabilityCTA";
 
 import {
   getHeroBySlug,
   getRoomsByServiceSlug,
+  getSpacesByServiceSlug,
   getStayPageData,
 } from "@/lib/data/loaders";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const stayData = await getStayPageData();
+  if (!stayData) return {};
 
   return buildMetadata({
     title: stayData.meta_title,
@@ -25,10 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StayPage() {
-  const [heroData, stayData, rooms] = await Promise.all([
+  const [heroData, stayData, rooms, spaces] = await Promise.all([
     getHeroBySlug("stay-hero"),
     getStayPageData(),
     getRoomsByServiceSlug("stay"),
+    getSpacesByServiceSlug("meeting-spaces"),
   ]);
 
   if (!heroData) {
@@ -68,11 +72,19 @@ export default async function StayPage() {
       {/* 3. Rooms Section */}
       {rooms.length > 0 && <RoomsSection rooms={rooms} />}
 
-      {/* 6. Living Experience / Amenities Comparison (NEW) */}
+      {/* 4. Shared Spaces */}
+      <SpacesSection spaces={spaces} />
 
+      {/* 5. Living Experience / Amenities Comparison */}
       {stayData.living_experience && rooms && (
         <LivingExperience data={stayData.living_experience} rooms={rooms} />
       )}
+
+      {/* 6. Availability close */}
+      <AvailabilityCTA
+        available={stayData.availability?.available}
+        bookingLink={stayData.availability?.booking_link}
+      />
     </main>
   );
 }

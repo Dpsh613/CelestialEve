@@ -9,10 +9,8 @@ import {
   getBusinessContact,
   getSocialPlatforms,
 } from "@/lib/data/loaders";
-import { GsapReveal } from "@/components/animation/GsapReveal";
+import { SectionReveal } from "@/components/animation/SectionReveal";
 import { ConditionalPreFooter } from "@/components/layout/ConditionalPreFooter";
-
-// 👇 THIS IS THE ONLY LINE THAT CHANGED 👇
 import { FloatingContactWidget } from "@/components/interactive/floating-contact/FloatingContactWidget";
 
 export default async function SiteLayout({
@@ -38,25 +36,24 @@ export default async function SiteLayout({
       </main>
 
       <ConditionalPreFooter>
-        <GsapReveal direction="up" distance={40} triggerOffset="top 90%">
+        <SectionReveal direction="up">
           <PreFooterCTA />
-        </GsapReveal>
+        </SectionReveal>
       </ConditionalPreFooter>
 
-      <div className="bg-[#F0EDE8] pb-6 md:pb-8">
+      <div className="bg-surface-default pb-6 md:pb-8">
         <div className="container-content">
-          <div className="bg-[#171717] rounded-[16px] md:rounded-[10px] overflow-hidden">
-            <GsapReveal direction="up" distance={30} triggerOffset="top 90%">
+          <div className="bg-surface-dark rounded-[16px] md:rounded-[10px] overflow-hidden">
+            <SectionReveal direction="up">
               {features?.newsletter_signup && <NewsletterSection />}
-            </GsapReveal>
-            <GsapReveal direction="up" distance={30} triggerOffset="top 95%">
+            </SectionReveal>
+            <SectionReveal direction="up">
               <SiteFooter />
-            </GsapReveal>
+            </SectionReveal>
           </div>
         </div>
       </div>
 
-      {/* --- INJECT THE WIDGET HERE --- */}
       {features?.floating_contact_widget && (
         <FloatingContactWidget
           faqData={faqData}

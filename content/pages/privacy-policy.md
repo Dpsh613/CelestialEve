@@ -1,15 +1,17 @@
 # Privacy Policy
 
-At GROVEside (operated by GROVEside La Mama BV), we are committed to protecting your privacy and ensuring that your personal data is handled in a safe and responsible manner. This policy outlines how we collect, use, and protect your information in accordance with the General Data Protection Regulation (GDPR).
+At CelestialEve, we are committed to protecting your privacy and ensuring that your
+personal data is handled in a safe and responsible manner. This policy outlines how we
+collect, use, and protect your information when you visit our website or stay with us.
 
 ## Who We Are
 
-GROVEside is a professional event and retreat space located in Demoville, Demoland.
-**Entity Name:** GROVEside La Mama BV
-**Address:** 123 Demo Street, 9999 Demoville, Demoland
-**VAT Number:** BE 0742576075
-**Website:** https://groveside.be
-**Contact Email:** info@example.com
+CelestialEve is a resort and leisure destination offering relaxing stays, family
+getaways, celebrations and memorable gatherings.
+
+**Entity Name:** CelestialEve Hospitality
+**Website:** https://celestialeve.com
+**Contact Email:** privacy@celestialeve.com
 
 ## Data We Collect
 
@@ -18,7 +20,8 @@ We may collect and process the following data about you:
 - **Identity Data:** Name, surname.
 - **Contact Data:** Email address, phone number, billing address.
 - **Usage Data:** Information about how you use our website and services.
-- **Technical Data:** IP address, browser type, and location data when you visit our site.
+- **Technical Data:** IP address, browser type, and approximate location data when you
+  visit our site.
 
 ## How We Use Your Data
 
@@ -32,27 +35,36 @@ We use your data for the following purposes:
 
 ## Data Retention
 
-We will only retain your personal data for as long as necessary to fulfill the purposes we collected it for, including for the purposes of satisfying any legal, accounting, or reporting requirements. Typically, booking data is retained for 7 years to comply with Belgian tax laws.
+We only retain your personal data for as long as necessary to fulfill the purposes we
+collected it for, including for the purposes of satisfying any legal, accounting, or
+reporting requirements.
 
 ## Your Rights
 
-Under the GDPR, you have the following rights:
+Depending on the applicable data protection law, you have the following rights:
 
 - **The right to access:** You can request a copy of the personal data we hold about you.
-- **The right to rectification:** You can request that we correct any inaccurate or incomplete data.
-- **The right to erasure:** You can request that we delete your personal data under certain conditions.
+- **The right to rectification:** You can request that we correct any inaccurate or
+  incomplete data.
+- **The right to erasure:** You can request that we delete your personal data under
+  certain conditions.
 - **The right to restrict processing:** You can object to the processing of your data.
-- **The right to data portability:** You can request that we transfer your data to another organization.
+- **The right to data portability:** You can request that we transfer your data to
+  another organization.
+
+To exercise any of these rights, contact us at privacy@celestialeve.com.
 
 ## Cookies
 
-Our website uses cookies to enhance your browsing experience. Cookies are small files stored on your device that help us analyze web traffic and remember your preferences. You can manage your cookie preferences through our cookie consent bar or your browser settings.
+Our website uses cookies to enhance your browsing experience. Cookies are small files
+stored on your device that help us analyze web traffic and remember your preferences.
+You can manage your cookie preferences through our cookie consent bar or your browser
+settings.
 
 ## Contact for Privacy Matters
 
-If you have any questions about this Privacy Policy or our data practices, please contact our data controller:
-**Name:** GROVEside La Mama BV
-**Email:** privacy@groveside.be
-**Address:** 123 Demo Street, 9999 Demoville, Demoland
+If you have any questions about this Privacy Policy or our data practices, please
+contact our data controller:
 
-If you believe that your data is being handled incorrectly, you have the right to lodge a complaint with the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit).
+**Name:** CelestialEve Hospitality
+**Email:** privacy@celestialeve.com

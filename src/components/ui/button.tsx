@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         // Dark-filled — the primary CTA button
         default:
-          "bg-brand-primary text-text-on-dark hover:bg-[#2A2A28] rounded-[var(--radius-btn)] focus-visible:outline-brand-primary",
+          "bg-brand-primary text-text-on-dark hover:bg-brand-primary-hover rounded-[var(--radius-btn)] focus-visible:outline-brand-primary",
         // Outlined — secondary actions
         secondary:
           "bg-transparent border border-brand-primary text-text-primary hover:bg-brand-primary hover:text-text-on-dark rounded-[var(--radius-btn)] transition-all duration-200",

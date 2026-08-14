@@ -9,7 +9,7 @@ export function AboutSection({ data }: AboutSectionProps) {
   if (!data || !data.show_section) return null;
 
   return (
-    <section className="py-24 md:py-[120px] bg-surface-alt">
+    <section className="py-24 md:py-[120px] bg-surface-tint">
       <div className="container-content">
         <SectionReveal className="mx-auto max-w-[900px] flex flex-col items-center text-center">
           <span className="text-[14px] font-semibold uppercase tracking-[0.15em] text-text-primary mb-12">

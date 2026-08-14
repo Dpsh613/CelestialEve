@@ -37,15 +37,15 @@ export function RoomCard({
             sizes="(max-width: 1024px) 100vw, 65vw"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-surface-alt text-text-muted">
+          <div className="absolute inset-0 flex items-center justify-center bg-surface-inset text-text-muted">
             <span className="text-body-base">Image unavailable</span>
           </div>
         )}
       </div>
 
-      {/* 2. TEXT BLOCK (Takes up 45% of width, overlapping the image slightly with a blur effect) */}
+      {/* 2. TEXT BLOCK (Takes up 45% of width, overlapping the image slightly) */}
       <div
-        className={`w-[92%] lg:w-[45%] bg-white/80 dark:bg-stone-950/80 backdrop-blur-xl border border-border-subtle shadow-2xl p-8 md:p-12 z-10 -mt-16 lg:mt-0 ${
+        className={`w-[92%] lg:w-[45%] bg-surface-raised border border-border-subtle shadow-raised p-8 md:p-12 z-10 -mt-16 lg:mt-0 ${
           isReversed ? "lg:-mr-[10%]" : "lg:-ml-[10%]"
         }`}
       >
@@ -108,11 +108,8 @@ export function RoomCard({
 
           {/* Buttons */}
           <div className="flex items-center gap-4">
-            <Link
-              href={`/stay/book?room=${room.slug}` as any}
-              className="w-full sm:w-auto"
-            >
-              <Button className="w-full sm:w-auto bg-stone-900 text-white hover:bg-stone-800 rounded-none px-8 py-6 text-sm tracking-wide group">
+            <Link href="/contact" className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto px-8 py-6 text-sm tracking-wide group">
                 Reserve
                 <ArrowRight
                   size={16}

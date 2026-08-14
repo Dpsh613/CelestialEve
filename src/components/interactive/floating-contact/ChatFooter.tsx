@@ -20,8 +20,8 @@ export function ChatFooter({ contact, social }: ChatFooterProps) {
   const messengerUrl = getSocialUrl("facebook") || getSocialUrl("messenger");
 
   return (
-    <div className="bg-[#FFFFFF] p-5 pt-4 border-t border-[#E0DDD8] shrink-0">
-      <p className="text-[11px] font-semibold text-[#999999] uppercase tracking-[0.1em] mb-3">
+    <div className="bg-surface-raised p-5 pt-4 border-t border-border-subtle shrink-0">
+      <p className="text-[11px] font-semibold text-text-muted uppercase tracking-[0.1em] mb-3">
         Connect with Our Team
       </p>
       <div className="flex gap-3">
@@ -30,7 +30,7 @@ export function ChatFooter({ contact, social }: ChatFooterProps) {
             {/* MOBILE VIEW: Clickable "Call Us" link that opens phone app */}
             <a
               href={`tel:${contact.phone.replace(/\D/g, "")}`}
-              className="flex-1 flex sm:hidden items-center justify-center gap-2 p-2.5 bg-[#1A1A18] text-[#FFFFFF] rounded-[6px] active:bg-[#111111] transition-colors"
+              className="flex-1 flex sm:hidden items-center justify-center gap-2 p-2.5 bg-surface-dark text-text-on-dark rounded-[6px] active:bg-brand-primary transition-colors"
             >
               <Phone size={14} className="shrink-0" />
               <span className="text-[13px] font-medium tracking-wide">
@@ -39,7 +39,7 @@ export function ChatFooter({ contact, social }: ChatFooterProps) {
             </a>
 
             {/* LAPTOP/DESKTOP VIEW: Non-clickable text showing the number. Added 'select-text' so users can copy it */}
-            <div className="flex-1 hidden sm:flex items-center justify-center gap-2 p-2.5 bg-[#1A1A18] text-[#FFFFFF] rounded-[6px] select-text">
+            <div className="flex-1 hidden sm:flex items-center justify-center gap-2 p-2.5 bg-surface-dark text-text-on-dark rounded-[6px] select-text">
               <Phone size={14} className="shrink-0" />
               <span className="text-[12px] font-medium tracking-wide whitespace-nowrap">
                 Call: {contact.phone}
@@ -55,7 +55,7 @@ export function ChatFooter({ contact, social }: ChatFooterProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 flex items-center justify-center bg-[#F0EDE8] text-[#111111] rounded-[6px] hover:bg-[#25D366] hover:text-white transition-colors"
+              className="w-10 h-10 flex items-center justify-center bg-surface-default text-text-primary rounded-[6px] hover:bg-[#25D366] hover:text-white transition-colors"
             >
               <WhatsappIcon className="w-[18px] h-[18px]" />
             </a>
@@ -65,7 +65,7 @@ export function ChatFooter({ contact, social }: ChatFooterProps) {
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 flex items-center justify-center bg-[#F0EDE8] text-[#111111] rounded-[6px] hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white transition-colors"
+              className="w-10 h-10 flex items-center justify-center bg-surface-default text-text-primary rounded-[6px] hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white transition-colors"
             >
               <InstagramIcon className="w-[18px] h-[18px]" />
             </a>
@@ -75,7 +75,7 @@ export function ChatFooter({ contact, social }: ChatFooterProps) {
               href={messengerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 flex items-center justify-center bg-[#F0EDE8] text-[#111111] rounded-[6px] hover:bg-[#0084FF] hover:text-white transition-colors"
+              className="w-10 h-10 flex items-center justify-center bg-surface-default text-text-primary rounded-[6px] hover:bg-[#0084FF] hover:text-white transition-colors"
             >
               <FacebookIcon className="w-[18px] h-[18px]" />
             </a>

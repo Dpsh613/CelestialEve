@@ -31,12 +31,12 @@ export default async function OurStoryPage() {
       : null;
 
   return (
-    <main className="bg-[#F0EDE8]">
+    <main className="bg-surface-default">
       <div className="pt-32 md:pt-50 pb-8 text-center px-6">
-        <span className="text-[16px] tracking-[0.1em] uppercase text-[#111] font-normal mb-4 block text-center">
+        <span className="text-eyebrow text-[13px] tracking-[0.1em] text-text-primary font-normal mb-4 block text-center">
           {story.page_eyebrow || story.page_title}
         </span>
-        <h1 className="font-display text-[46px] md:text-[42px] text-[#111] font-semibold text-center leading-[1.1]">
+        <h1 className="font-display text-[46px] md:text-[42px] text-text-primary font-semibold text-center leading-[1.1]">
           {story.page_subtitle}
         </h1>
       </div>
@@ -46,7 +46,7 @@ export default async function OurStoryPage() {
         id="timeline"
       >
         {/* The vertical center spine line */}
-        <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-[#111] -translate-x-1/2" />
+        <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-border-strong -translate-x-1/2" />
 
         {story.chapters.map((chapter: any, index: number) => (
           <SectionReveal key={chapter.slug} delay={0.2}>

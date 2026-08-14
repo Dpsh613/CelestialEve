@@ -1,12 +1,14 @@
 import { Metadata } from "next";
 import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { StoryTeaser } from "@/components/sections/StoryTeaser";
 import { DiscoverSection } from "@/components/sections/DiscoverSection";
+import { StayPreview } from "@/components/sections/StayPreview";
 import { FeatureSection } from "@/components/sections/FeatureSection";
 import { ValuesGrid } from "@/components/sections/ValuesGrid";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { FAQSection } from "@/components/sections/FAQSection";
-import { GsapReveal } from "@/components/animation/GsapReveal";
+import { SectionReveal } from "@/components/animation/SectionReveal";
 
 import {
   getHeroBySlug,
@@ -15,6 +17,8 @@ import {
   getValuesData,
   getDiscoverSection,
   getTestimonialsData,
+  getStoryPageData,
+  getRoomsByServiceSlug,
 } from "@/lib/data/loaders";
 import { buildMetadata } from "@/lib/seo";
 
@@ -30,56 +34,77 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const heroData = await getHeroBySlug("home-hero");
-  const homeData = await getHomePageData();
-  const featuresData = await getFeatureGroup("why-choose");
-  const valuesData = await getValuesData();
-  const discoverData = await getDiscoverSection("discover-sections");
-  const testimonialsData = await getTestimonialsData();
+  const [
+    heroData,
+    homeData,
+    featuresData,
+    valuesData,
+    discoverData,
+    testimonialsData,
+    storyData,
+    rooms,
+  ] = await Promise.all([
+    getHeroBySlug("home-hero"),
+    getHomePageData(),
+    getFeatureGroup("why-choose"),
+    getValuesData(),
+    getDiscoverSection("discover-sections"),
+    getTestimonialsData(),
+    getStoryPageData(),
+    getRoomsByServiceSlug("stay"),
+  ]);
 
   if (!heroData || !homeData) return null;
 
   const activeTestimonials =
     testimonialsData?.testimonials?.filter((t) => t.show) || [];
+  const storyChapter = storyData?.chapters?.[0];
 
   return (
     <main>
+      {/* 1. Hero — cinematic arrival */}
       <HeroSlideshow hero={heroData} />
 
-      <GsapReveal direction="up" distance={40}>
-        <AboutSection data={homeData.about_section} />
-      </GsapReveal>
+      {/* 2. Introduction — the feeling, in words */}
+      <AboutSection data={homeData.about_section} />
 
-      {discoverData && (
-        <GsapReveal direction="up" distance={40} delay={0.1}>
-          <DiscoverSection data={discoverData} />
-        </GsapReveal>
+      {/* 3. Property / Story chapter */}
+      {storyChapter && (
+        <StoryTeaser
+          eyebrow="Our Story"
+          heading={storyData?.page_subtitle || "From idea to reality"}
+          excerpt={storyChapter.body}
+          imageRef={storyChapter.image_ref}
+          imageAlt={storyChapter.image_alt}
+        />
       )}
 
-      {featuresData && (
-        <GsapReveal direction="up" distance={40} delay={0.1}>
-          <FeatureSection featureGroup={featuresData} />
-        </GsapReveal>
-      )}
+      {/* 4. Discover — editorial chapters through the property */}
+      <DiscoverSection data={discoverData} />
 
+      {/* 5. Accommodation preview */}
+      <StayPreview rooms={rooms} />
+
+      {/* 6. Why CelestialEve — typographic band */}
+      <FeatureSection featureGroup={featuresData} />
+
+      {/* 7. Guest voices */}
       {testimonialsData && activeTestimonials.length > 0 && (
-        <GsapReveal direction="up" distance={40} delay={0.1}>
-          <TestimonialsCarousel
-            data={testimonialsData}
-            items={activeTestimonials}
-          />
-        </GsapReveal>
+        <TestimonialsCarousel
+          data={testimonialsData}
+          items={activeTestimonials}
+        />
       )}
 
+      {/* 8. Values strip */}
       {valuesData && valuesData.values?.length > 0 ? (
-        <GsapReveal direction="up" distance={40} delay={0.1}>
-          <ValuesGrid data={valuesData} />
-        </GsapReveal>
+        <ValuesGrid data={valuesData} />
       ) : null}
 
-      <GsapReveal direction="up" distance={40} delay={0.1}>
+      {/* 9. FAQ */}
+      <SectionReveal direction="up">
         <FAQSection />
-      </GsapReveal>
+      </SectionReveal>
     </main>
   );
 }

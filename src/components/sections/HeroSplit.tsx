@@ -19,7 +19,7 @@ export function HeroSplit({ hero }: HeroSplitProps) {
   const isRightAligned = hero.text_position === "right";
 
   return (
-    <section className="relative flex flex-col lg:flex-row min-h-[85vh] w-full bg-stone-950">
+    <section className="relative flex flex-col lg:flex-row min-h-[85vh] w-full bg-surface-dark">
       {/* TEXT HALF */}
       <div
         className={`flex-1 flex flex-col justify-center px-6 py-20 md:px-16 lg:px-24 z-10 
@@ -27,7 +27,7 @@ export function HeroSplit({ hero }: HeroSplitProps) {
       >
         <div className="max-w-2xl">
           {hero.eyebrow_text && (
-            <span className="block text-sm font-semibold tracking-[0.2em] text-stone-400 uppercase mb-6">
+            <span className="block text-sm font-semibold tracking-[0.2em] text-text-on-dark/60 uppercase mb-6">
               {hero.eyebrow_text}
             </span>
           )}
@@ -39,7 +39,7 @@ export function HeroSplit({ hero }: HeroSplitProps) {
                     key={index}
                     className={
                       part.emphasis
-                        ? "italic font-light text-stone-300 block mt-2"
+                        ? "italic font-light text-text-on-dark/80 block mt-2"
                         : "font-medium"
                     }
                   >
@@ -50,16 +50,16 @@ export function HeroSplit({ hero }: HeroSplitProps) {
           </h1>
 
           {hero.subheadline && (
-            <p className="text-lg text-stone-400 leading-relaxed max-w-lg mb-10">
+            <p className="text-lg text-text-on-dark/60 leading-relaxed max-w-lg mb-10">
               {hero.subheadline}
             </p>
           )}
 
           {hero.show_cta && (
-            <Link href={hero.cta_ref || ("/stay/book" as any)}>
+            <Link href={hero.cta_ref || "/contact"}>
               <Button
                 size="lg"
-                className="bg-white text-stone-950 hover:bg-stone-200 rounded-none px-8 py-6 text-base group"
+                className="bg-surface-raised text-text-primary hover:bg-surface-inset rounded-none px-8 py-6 text-base group"
               >
                 Book Your Stay
                 <ArrowRight
@@ -87,7 +87,7 @@ export function HeroSplit({ hero }: HeroSplitProps) {
             className="object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:to-stone-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:to-surface-dark/20" />
       </div>
     </section>
   );

@@ -5,7 +5,7 @@
   "currency": "USD",
   "date_format": "MM/DD/YYYY",
   "time_format": "24h",
-  "timezone": "USA/California",
+  "timezone": "America/Los_Angeles",
   "active_theme": "default",
   "enable_dark_mode": false,
   "twitter_card_type": "summary_large_image",

@@ -38,7 +38,7 @@ export default async function ContactPage() {
   return (
     <div className="py-24 md:py-32 container-content">
       <SectionReveal>
-        <div className="bg-surface-default p-8 md:p-12 lg:p-16 rounded-2xl shadow-subtle grid grid-cols-1 lg:grid-cols-2 bg-white">
+        <div className="bg-surface-raised p-8 md:p-12 lg:p-16 rounded-2xl shadow-subtle grid grid-cols-1 lg:grid-cols-2">
           {/* Left column: Contact info */}
           <div className="space-y-12 pb-12 lg:pb-0 lg:pr-12 xl:pr-16 border-b lg:border-b-0 lg:border-r border-border-subtle">
             <div className="flex items-center justify-between">
@@ -54,7 +54,7 @@ export default async function ContactPage() {
                       url={social.url}
                       variant="color"
                       size="md"
-                      className="!m-0 h-8 w-8 min-h-0 min-w-0 rounded bg-surface-alternate flex items-center justify-center hover:bg-border-subtle transition-colors bg-[#EDEBE4]"
+                      className="!m-0 h-8 w-8 min-h-0 min-w-0 rounded bg-surface-inset flex items-center justify-center hover:bg-border-subtle transition-colors"
                     />
                   ))}
                 </div>
@@ -68,10 +68,12 @@ export default async function ContactPage() {
                     <p className="text-text-primary mb-2">
                       {identity.business_name}
                     </p>
-                    <p>
-                      {contact.address_line_1}, {contact.postcode}{" "}
-                      {contact.city}
-                    </p>
+                    {contact.address_line_1 && (
+                      <p>
+                        {contact.address_line_1}, {contact.postcode}{" "}
+                        {contact.city}
+                      </p>
+                    )}
                     {identity.vat_number && <p>VAT: {identity.vat_number}</p>}
                   </address>
                 </div>
@@ -104,32 +106,35 @@ export default async function ContactPage() {
 
               {data.show_maps_link && contact.maps_link && (
                 <div className="mt-8">
-                  <div className="relative w-full h-[320px] rounded-lg overflow-hidden bg-[#EDEBE4] mb-6">
-                    <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2511.9059516677943!2d4.301389!3d51.016389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTHCsDAwJzU5LjAiTiA0wrAxOCcwNS4wIkU!5e0!3m2!1sen!2sbe!4v1620000000000!5m2!1sen!2sbe"
-                      width="100%"
-                      height="100%"
-                      style={{
-                        border: 0,
-                        filter: "grayscale(1) contrast(0.9) opacity(0.7)",
-                        mixBlendMode: "multiply",
-                      }}
-                      allowFullScreen={false}
-                      loading="lazy"
-                    ></iframe>
+                  {contact.maps_embed_url && (
+                    <div className="relative w-full h-[320px] rounded-lg overflow-hidden bg-surface-inset mb-6">
+                      <iframe
+                        src={contact.maps_embed_url}
+                        width="100%"
+                        height="100%"
+                        style={{
+                          border: 0,
+                          filter: "grayscale(1) contrast(0.9) opacity(0.7)",
+                          mixBlendMode: "multiply",
+                        }}
+                        allowFullScreen={false}
+                        loading="lazy"
+                        title="Map showing the location of CelestialEve"
+                      ></iframe>
 
-                    {/* Custom Map Pin */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-md">
-                      <div className="bg-black border-[3px] border-white rounded-xl p-3 flex items-center justify-center relative z-10 w-[60px] h-[60px]">
-                        <img
-                          src="/images/brand/logo-icon.svg"
-                          alt="Pin"
-                          className="w-full h-full invert object-contain"
-                        />
+                      {/* Custom Map Pin */}
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-md">
+                        <div className="bg-black border-[3px] border-white rounded-xl p-3 flex items-center justify-center relative z-10 w-[60px] h-[60px]">
+                          <img
+                            src="/images/brand/logo-icon.svg"
+                            alt="Pin"
+                            className="w-full h-full invert object-contain"
+                          />
+                        </div>
+                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 z-0 rounded-sm"></div>
                       </div>
-                      <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 z-0 rounded-sm"></div>
                     </div>
-                  </div>
+                  )}
                   <a
                     href={contact.maps_link}
                     target="_blank"
@@ -150,11 +155,11 @@ export default async function ContactPage() {
 
           {/* Right column: Form */}
           <div className="pt-12 lg:pt-2 lg:pl-12 xl:pl-16">
-            <h2 className="text-[12px] md:text-[24px] font-display font-semibold text-text-primary mb-8">
+            <h2 className="text-[20px] md:text-[24px] font-display font-semibold text-text-primary mb-8">
               Ready to explore more? Let's connect.
             </h2>
             <ContactForm
-              formConfig={data.form_config as any}
+              formConfig={data.form_config}
               privacyPolicyUrl="/privacy-policy"
             />
           </div>

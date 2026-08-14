@@ -204,7 +204,7 @@ export function ContactForm({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0 } : undefined}
-          className="p-8 bg-surface-alternate rounded-base border border-border-subtle text-center"
+          className="p-8 bg-surface-raised rounded-base border border-border-subtle text-center"
         >
           <h3
             ref={successHeadingRef}
