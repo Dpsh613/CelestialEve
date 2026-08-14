@@ -21,6 +21,8 @@ export interface HeroContent {
   slideshow_images?: HeroImage[];
   single_image_ref?: string;
   single_image_alt?: string;
+  video_ref?: string;
+  video_poster_ref?: string;
   show_cta: boolean;
   cta_ref?: string;
   text_position?: "left" | "center" | "right";

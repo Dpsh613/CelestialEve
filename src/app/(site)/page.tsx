@@ -63,7 +63,7 @@ export default async function Page() {
   return (
     <main>
       {/* 1. Hero — cinematic arrival */}
-      <HeroSlideshow hero={heroData} />
+      <HeroSlideshow hero={heroData} arrival />
 
       {/* 2. Introduction — the feeling, in words */}
       <AboutSection data={homeData.about_section} />

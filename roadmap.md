@@ -1,5 +1,13 @@
 # CelestialEve — Redesign Roadmap
 
+**Addendum (2026-08-14): Immersive Arrival Hero.** `HeroSlideshow` rebuilt as an
+entrance experience: bone "doorway" curtain on first visit per session (homepage only),
+pointer parallax + scroll dolly (scene grows as you enter, words lift away), staggered
+line-mask headline reveal, atmosphere scrim + vignette + static grain, video-ready via
+`hero.json` `video_ref`/`video_poster_ref` (dormant until footage exists). All
+transforms/opacity only; everything disabled under prefers-reduced-motion; pointer
+parallax is fine-pointer-only.
+
 **Goal:** a visually appealing, fully responsive site with a unique warm experience.
 **Not** a huge rebuild — preserve the working foundation, fix what's broken, and focus
 effort on the moments visitors actually see and feel.
