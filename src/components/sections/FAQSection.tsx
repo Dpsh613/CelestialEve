@@ -54,7 +54,7 @@ export async function FAQSection() {
   await Promise.all(renderPromises);
 
   return (
-    <section className="bg-surface-tint section-padding overflow-hidden">
+    <section className="bg-surface-default section-padding overflow-hidden">
       <div className="container-editorial">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Intro column — stays in view while questions scroll */}

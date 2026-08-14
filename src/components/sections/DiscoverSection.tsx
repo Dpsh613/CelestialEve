@@ -14,7 +14,9 @@ interface DiscoverSectionProps {
  * The data drives the rhythm: `featured` chapters go wide and cinematic
  * (16/9), the first non-featured chapter becomes a tall portrait beat
  * (3/4), and the rest settle into a medium 4/3 alternation — so no two
- * adjacent chapters share a scale.
+ * adjacent chapters share a scale. On mobile, featured chapters keep
+ * their full-width stacked moment while the rest compress into compact
+ * two-column rows — a designed small-screen composition, not a stack.
  */
 export function DiscoverSection({ data }: DiscoverSectionProps) {
   if (!data || !data.items || data.items.length === 0) return null;
@@ -58,30 +60,32 @@ export function DiscoverSection({ data }: DiscoverSectionProps) {
             const imageSpan = isFeatured
               ? "lg:col-span-8"
               : isPortrait
-                ? "lg:col-span-4"
-                : "lg:col-span-6";
+                ? "col-span-5 lg:col-span-4"
+                : "col-span-5 lg:col-span-6";
             const textSpan = isFeatured
               ? "lg:col-span-4"
               : isPortrait
-                ? "lg:col-span-6 lg:col-start-7"
-                : "lg:col-span-5";
+                ? "col-span-7 lg:col-span-6 lg:col-start-7"
+                : "col-span-7 lg:col-span-5";
             const aspect = isFeatured
               ? "aspect-[16/10] lg:aspect-[16/9]"
               : isPortrait
-                ? "aspect-[4/5] lg:aspect-[3/4]"
-                : "aspect-[4/3]";
+                ? "aspect-[3/4] lg:aspect-[3/4]"
+                : "aspect-[4/5] lg:aspect-[4/3]";
             const sizes = isFeatured
               ? "(max-width: 1024px) 100vw, 66vw"
               : isPortrait
-                ? "(max-width: 1024px) 100vw, 33vw"
-                : "(max-width: 1024px) 100vw, 50vw";
+                ? "(max-width: 1024px) 42vw, 33vw"
+                : "(max-width: 1024px) 42vw, 50vw";
 
             return (
               <div
                 key={item.slug}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center ${
-                  prevFeatured ? "md:mt-16" : ""
-                }`}
+                className={`${
+                  isFeatured
+                    ? "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14"
+                    : "grid grid-cols-12 gap-5 lg:gap-14"
+                } items-center ${prevFeatured ? "md:mt-16" : ""}`}
               >
                 {/* Image */}
                 <SectionReveal
